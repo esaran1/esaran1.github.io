@@ -1,74 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClearText — Evidence-Constrained, Local-First Document Intelligence | Your Name</title>
-  <meta name="description"
-    content="ClearText is a local-first, production-oriented AI system that converts complex public-service documents into clear, verifiable guidance." />
-  <meta property="og:title" content="ClearText — Evidence-Constrained, Local-First Document Intelligence" />
-  <meta property="og:description"
-    content="A local-first, evidence-constrained platform for transforming complex public-service documents into actionable workflows." />
-  <meta property="og:type" content="article" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=202623" />
-</head>
-
-<body class="min-h-screen">
-  <header class="glass">
-    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-        <a class="hover:text-black text-[color:var(--muted)]" href="../index.html">Home</a>
-        <a class="hover:text-black text-[color:var(--muted)]" href="../blog/index.html">Blog</a>
-        <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearText: Evidence-Constrained, Local-First Document Intelligence | Evan Saran</title>
+    <meta name="description" content="Local-first NLP pipeline with fact-only generation, containerized stages, Kubernetes scaling, and CPU-optimized inference." />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta property="og:title" content="ClearText: Evidence-Constrained, Local-First Document Intelligence" />
+    <meta property="og:description" content="Local-first NLP pipeline with fact-only generation, containerized stages, Kubernetes scaling, and CPU-optimized inference." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://esaran1.github.io/projects/cleartext.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/cleartext.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../blog/rss.xml" />
+    <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=2" />
+    <script defer src="../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../assets/js/main.js?v=2"></script>
+  </head>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
       </nav>
-      <button id="mobileNavToggle" class="md:hidden btn btn-outline" type="button" aria-label="Toggle navigation"
-        aria-expanded="false" aria-controls="mobileNavMenu">
-        Menu
-      </button>
-    </div>
-    <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-      <div class="card p-4 flex flex-col gap-3 text-sm">
-        <a class="hover:text-black" href="../index.html">Home</a>
-        <a class="hover:text-black" href="../blog/index.html">Blog</a>
-        <a class="hover:text-black" data-bind-href="linkedin"
-          href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-      </div>
-    </div>
-  </header>
-
-    <main class="container mx-auto px-6 py-16 max-w-7xl page-fade">
-    <article class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-start page-fade">
-      <div class="space-y-8">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html#projects">← Back to projects</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">NLP</span>
-            <span class="badge badge-muted">AI Safety</span>
-          </div>
-            <h1 class="text-4xl sm:text-5xl font-semibold">
-              ClearText: Evidence-Constrained, Local-First Document Intelligence
-            </h1>
-          <p class="text-[color:var(--muted)]">Project overview</p>
+    </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html#projects" data-go="Projects">Projects</a> <span>Document intelligence</span></p>
+          <h1 class="long" data-rise>ClearText: Evidence-Constrained, Local-First Document Intelligence</h1>
+          <p class="art-lede">Local-first NLP pipeline with fact-only generation, containerized stages, Kubernetes scaling, and CPU-optimized inference.</p>
         </header>
-
-        <section class="space-y-5" text-lg text-[color:var(--muted)]">
-          <p>
+      <figure class="art-hero">
+        <img src="../assets/images/web/cleartext.webp" srcset="../assets/images/web/cleartext-sm.webp 720w, ../assets/images/web/cleartext.webp 1800w" sizes="94vw" width="1800" height="1122" alt="ClearText interface with a box for pasting a document and a quick start guide" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<p>
             ClearText is a local-first, production-oriented AI system designed to improve access to government and
             public-service programs by transforming complex official documents into clear, actionable, and verifiable
             guidance. The project addresses a persistent challenge I observed in my community: individuals are often
             eligible for critical public services but are effectively excluded because the documents explaining how to
             apply are dense, unstructured, and difficult to interpret.
           </p>
-          <p>
+<p>
             I first encountered this issue while volunteering at my local public library, where staff routinely assist
             patrons with benefit, financial-aid, and enrollment paperwork but lack the capacity to support everyone who
             needs help. These documents are typically written in legal or bureaucratic language at a high reading level,
@@ -76,7 +62,7 @@
             and students navigating these processes independently. As a result, applications are frequently delayed,
             submitted incorrectly, or abandoned altogether.
           </p>
-          <p>
+<p>
             ClearText is designed as an assistive system that improves comprehension without replacing human judgment
             or institutional authority. Its beneficiaries include community members seeking access to public services
             as well as the librarians, school counselors, and community organizations that support them. By converting
@@ -84,7 +70,7 @@
             public-service
             access, improve equity, and scale limited human support resources.
           </p>
-          <p>
+<p>
             From a systems perspective, ClearText is implemented as a modular web platform with a Python FastAPI backend
             and a modern frontend built using Next.js with TypeScript, Tailwind CSS, and shadcn-style UI components. The
             architecture is intentionally local-first and CPU-compatible, enabling deployment in environments such as
@@ -92,7 +78,7 @@
             Document ingestion supports both plain text and PDF formats, with optional OCR using Tesseract for scanned
             or image-heavy forms.
           </p>
-          <p>
+<p>
             The AI layer is built around a constrained natural language processing pipeline that prioritizes
             reliability,
             traceability, and explicit uncertainty handling. Rather than using free-form text generation, ClearText
@@ -103,7 +89,7 @@
             document. Each extracted element is linked to exact quoted text and character offsets, creating a verifiable
             chain between input and output.
           </p>
-          <p>
+<p>
             In the second stage, ClearText generates user-facing explanations such as overviews, guided checklists,
             common pitfalls, and question-and-answer responses exclusively from the validated extracted facts. The
             system enforces strict refusal behavior: if a user asks for information that is not present in the document,
@@ -112,7 +98,7 @@
             without verifiable textual evidence is automatically discarded. For long documents, extraction is performed
             in chunks to avoid context limitations while preserving grounding guarantees.
           </p>
-          <p>
+<p>
             One of the central challenges during development was mitigating fluent but incorrect AI output. Early
             prototypes that relied on unconstrained summarization produced explanations that appeared helpful but
             occasionally introduced unsupported details. Identifying this failure mode led to a fundamental redesign of
@@ -121,7 +107,7 @@
             debuggability. Additional challenges included handling inconsistent document formatting and scanned PDFs,
             which were addressed through iterative heuristic refinement, chunked processing, and OCR integration.
           </p>
-          <p>
+<p>
             ClearText represents a creative and responsible application of AI by treating constraints as a design
             principle rather than a limitation. Unlike general-purpose conversational AI systems optimized for fluency,
             ClearText optimizes for correctness, auditability, and user trust. Outputs are reorganized into a
@@ -131,21 +117,21 @@
             interface exposes citations directly, enabling users to verify each claim by jumping to the relevant section
             of the original document or viewing highlighted text spans.
           </p>
-          <p>
+<p>
             Accuracy and reliability were evaluated using real public-service documents. Extracted deadlines,
             requirements, and submission steps were manually verified against source text, with ClearText correctly
             grounding over 90% of key elements on the first pass. The system was also tested using adversarial queries
             designed to induce hallucinations; in all cases, it correctly refused to generate unsupported information.
             These results demonstrated that the grounding and validation mechanisms functioned as intended.
           </p>
-          <p>
+<p>
             Developing ClearText significantly deepened my understanding of how AI systems should be designed and
             deployed in high-stakes, real-world contexts. I learned that responsible AI is less about maximizing model
             capability and more about defining clear scope, enforcing safeguards, and making system limitations visible
             to users. This project reinforced the importance of designing AI that augments human understanding rather
             than replacing decision-making.
           </p>
-          <p>
+<p>
             Beyond the core functionality, the system incorporates production-level considerations such as rate
             limiting,
             ephemeral document handling to protect privacy, and containerized deployment using Docker, with starter
@@ -153,37 +139,26 @@
             demonstrating how AI can be thoughtfully engineered to address a real community problem while prioritizing
             trust, accessibility, and long-term viability.
           </p>
-        </section>
+</section>
+        </div>
+      </article>
+      <a class="next" href="volsurf.html">
+        <div class="next-pic"><img src="../assets/images/web/volsurf-surface.webp" srcset="../assets/images/web/volsurf-surface-sm.webp 720w, ../assets/images/web/volsurf-surface.webp 1563w" sizes="94vw" width="1563" height="984" alt="" style="--op: 45% 50%" loading="lazy" decoding="async" /></div>
+        <span>Next project</span>
+        <strong>VolSurf: Implied Volatility Surface Explorer</strong>
+      </a>
+    </main>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
-
-      <aside class="space-y-6">
-        <figure class="card overflow-hidden lg:scale-110 origin-top-left">
-          <img
-            src="../assets/images/Screenshot 2025-12-30 at 1.58.51 PM.png"
-            alt="ClearText interface showing document input and guided checklist panels"
-            class="w-full h-auto"
-            loading="lazy"
-          />
-        </figure>
-      </aside>
-    </article>
-  </main>
-
-  <footer class="border-t border-[color:var(--border)]">
-    <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div>
-        <p class="font-semibold" data-bind="name">Your Name</p>
-      </div>
-      <div class="flex flex-wrap gap-4 text-sm">
-        <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        <a class="btn btn-ghost" href="../index.html">Blog</a>
-      </div>
-      <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
-    </div>
-  </footer>
-
-          <script src="../assets/js/main.js?v=202623"></script>
-</body>
-
+      <p class="foot-name">Evan Saran</p>
+    </footer>
+  </body>
 </html>

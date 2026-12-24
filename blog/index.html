@@ -2,383 +2,117 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog | Your Name</title>
-    <meta name="description" content="Writing on design, engineering, and product." />
-    <meta property="og:title" content="Blog | Your Name" />
-    <meta property="og:description" content="Writing on design, engineering, and product." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog | Evan Saran</title>
+    <meta name="description" content="Build logs, competition notes, and project deep-dives." />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta property="og:title" content="Blog | Evan Saran" />
+    <meta property="og:description" content="Build logs, competition notes, and project deep-dives." />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../blog/rss.xml" />
+    <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=2" />
+    <script defer src="../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="./index.html" aria-current="page">Blog</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html#accomplishments">Accomplishments</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../index.html">Home</a>
-          <a class="hover:text-black" href="./index.html">Blog</a>
-          <a class="hover:text-black" href="../index.html#accomplishments">Accomplishments</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
-
-    <main class="container mx-auto px-6 py-16 space-y-10">
-      <div class="space-y-4">
-        <p class="text-sm text-[color:var(--muted)]">Blog</p>
-        <h1 class="text-4xl sm:text-5xl font-semibold">Posts</h1>
-        <p class="text-lg text-[color:var(--muted)] max-w-2xl">
-          Build logs, competition notes, and project deep-dives.
-        </p>
-      </div>
-
-      <section class="grid md:grid-cols-2 gap-6" id="postsList">
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="We Won the Congressional App Challenge"
-          data-excerpt="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead."
-          data-tags="Congressional App Challenge, COFIRE, Competition"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Dec 2026</p>
-            <h2 class="text-2xl font-semibold">We Won the Congressional App Challenge</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">App Challenge</span>
-              <span class="badge badge-muted">Competition</span>
-              <span class="badge badge-muted">COFIRE</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/we-won-congressional-app-challenge-cofire.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="We Won Fourth Place at FBLA Nationals"
-          data-excerpt="Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator."
-          data-tags="FBLA, NLC, PawPal XR, Competition"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Dec 2026</p>
-            <h2 class="text-2xl font-semibold">We Won Fourth Place at FBLA Nationals</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">FBLA</span>
-              <span class="badge badge-muted">Competition</span>
-              <span class="badge badge-muted">PawPal XR</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/fourth-place-fbla-nlc-pawpal-xr.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="We Won the Divergent Teams Hackathon"
-          data-excerpt="First place in the finance pathway at Microsoft Atlanta with ShelfSync — dynamic pricing, brand-funded discounts at the register, and nationals ahead."
-          data-tags="Hackathon, ShelfSync, Microsoft, Competition"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Apr 2026</p>
-            <h2 class="text-2xl font-semibold">We Won the Divergent Teams Hackathon</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              First place in the finance pathway at Microsoft Atlanta with ShelfSync — dynamic pricing, brand-funded discounts at the register, and nationals ahead.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Hackathon</span>
-              <span class="badge badge-muted">ShelfSync</span>
-              <span class="badge badge-muted">Microsoft</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/divergent-teams-hackathon-shelfsync.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="First Place and 1st Honors at GSEF"
-          data-excerpt="I took 1st Place in my category and earned 1st Honors at GSEF, and I’m already motivated to come back stronger next year."
-          data-tags="GSEF, Science Fair, Award"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Mar 2026</p>
-            <h2 class="text-2xl font-semibold">First Place and 1st Honors at GSEF</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              I took 1st Place in my category and earned 1st Honors at GSEF, and I’m already motivated to come back stronger next year.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">GSEF</span>
-              <span class="badge badge-muted">Science Fair</span>
-              <span class="badge badge-muted">Award</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/first-place-and-first-honors-gsef.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="I Qualified for the FBLA National Leadership Conference"
-          data-excerpt="I just qualified for FBLA NLC in Introduction to Programming, and here’s what the state-level presentation pressure felt like."
-          data-tags="FBLA, NLC, Programming, Competition"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Mar 2026</p>
-            <h2 class="text-2xl font-semibold">I Qualified for the FBLA National Leadership Conference</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              I just qualified for FBLA NLC in Introduction to Programming, and here’s what the state-level presentation pressure felt like.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">FBLA</span>
-              <span class="badge badge-muted">NLC</span>
-              <span class="badge badge-muted">Programming</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/i-qualified-for-fbla-national-leadership-conference.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="We Won First Place at GASTC with Cricket Coach"
-          data-excerpt="Shivam and I took first place at GASTC with Cricket Coach, and here’s how we built pose-to-coaching metrics and why the feedback mattered."
-          data-tags="GASTC, Cricket Coach, Competition, Computer Vision"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Mar 2026</p>
-            <h2 class="text-2xl font-semibold">We Won First Place at GASTC with Cricket Coach</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Shivam and I took first place at GASTC with Cricket Coach, and here’s how we built pose-to-coaching metrics and why the feedback mattered.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Cricket Coach</span>
-              <span class="badge badge-muted">GASTC</span>
-              <span class="badge badge-muted">Competition</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/we-won-first-place-gastc-with-cricket-coach.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="We Won the Cyberwave Hackathon"
-          data-excerpt="Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios."
-          data-tags="Hackathon, Web App, Team"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Mar 2026</p>
-            <h2 class="text-2xl font-semibold">We Won the Cyberwave Hackathon</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Hackathon</span>
-              <span class="badge badge-muted">Web App</span>
-              <span class="badge badge-muted">Team</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/we-won-cyberwave-hackathon.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="MIT Zero Robotics Finals: 3rd Place Internationally (Alliance 10)"
-          data-excerpt="How we finished 3rd place internationally in the MIT Zero Robotics Finals as Alliance 10."
-          data-tags="Robotics, MIT, Competition"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Mar 2026</p>
-            <h2 class="text-2xl font-semibold">MIT Zero Robotics Finals: 3rd Place Internationally (Alliance 10)</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              How we finished 3rd place internationally in the MIT Zero Robotics Finals as Alliance 10.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Robotics</span>
-              <span class="badge badge-muted">MIT</span>
-              <span class="badge badge-muted">Competition</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/mit-zero-robotics-finals-third-place-alliance-10.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="Building Nodal: A Decentralized Compute Commons"
-          data-excerpt="Why I built Nodal to turn idle gaming GPUs into an open compute commons for academic and scientific causes."
-          data-tags="Distributed Systems, Open Source, AI Infrastructure"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Feb 2026</p>
-            <h2 class="text-2xl font-semibold">Building Nodal: A Decentralized Compute Commons</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Why I built Nodal to turn idle gaming GPUs into an open compute commons for academic and scientific causes.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Distributed Systems</span>
-              <span class="badge badge-muted">Open Source</span>
-              <span class="badge badge-muted">AI Infrastructure</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/building-nodal-decentralized-compute-commons.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="Building a 2D Fluid Sim in the Browser with WebGPU"
-          data-excerpt="Why I built a real-time Navier–Stokes fluid sim using WebGPU and WGSL, what I learned, and why I skipped Three.js."
-          data-tags="WebGPU, Graphics, Simulation"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Feb 2026</p>
-            <h2 class="text-2xl font-semibold">Building a 2D Fluid Sim in the Browser with WebGPU</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Why I built a real-time Navier–Stokes fluid sim using WebGPU and WGSL, what I learned, and why I skipped Three.js.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">WebGPU</span>
-              <span class="badge badge-muted">Graphics</span>
-              <span class="badge badge-muted">Simulation</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/navier-stokes-webgpu.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="Building VolSurf and Getting Into Quant"
-          data-excerpt="Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I'm enjoying quant so far."
-          data-tags="Quant, Options, Side project"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Feb 2026</p>
-            <h2 class="text-2xl font-semibold">Building VolSurf and Getting Into Quant</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I'm enjoying quant so far.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Quant</span>
-              <span class="badge badge-muted">Options</span>
-              <span class="badge badge-muted">Side project</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/volsurf-implied-volatility-surface.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="Qualifying for GSEF with Field-Scale Frost & Drought Forecasting"
-          data-excerpt="How I qualified for the Georgia Science and Engineering Fair from my county fair with a high-resolution ML system for frost and drought prediction, and how I plan to refine it."
-          data-tags="Science Fair, GSEF, ML, Climate"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Feb 2026</p>
-            <h2 class="text-2xl font-semibold">Qualifying for GSEF with Field-Scale Frost &amp; Drought Forecasting</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              How I qualified for the Georgia Science and Engineering Fair from my county fair with a high-resolution ML system for frost and drought prediction, and how I plan to refine it.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Science Fair</span>
-              <span class="badge badge-muted">GSEF</span>
-              <span class="badge badge-muted">ML</span>
-              <span class="badge badge-muted">Climate</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/qualifying-for-gsef-frost-drought-ml.html">Read more</a>
-          </div>
-        </article>
-        <article
-          class="card flex flex-col"
-          data-post
-          data-title="MIT Zero Robotics: Galactic Greenhouse — How We Became Finalists"
-          data-excerpt="A quick story about our strategy, what we learned, and what made Galactic Greenhouse fun (and hard)."
-          data-tags="Robotics, Competition, MIT"
-        >
-          <div class="card-body space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Jan 2026</p>
-            <h2 class="text-2xl font-semibold">MIT Zero Robotics: Galactic Greenhouse — How We Became Finalists</h2>
-            <p class="text-sm text-[color:var(--muted)]">
-              A quick story about our strategy, what we learned, and what made Galactic Greenhouse fun (and hard).
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">Robotics</span>
-              <span class="badge badge-muted">Competition</span>
-              <span class="badge badge-muted">MIT</span>
-            </div>
-          </div>
-          <div class="card-footer">
-            <a class="btn btn-ghost" href="./posts/mit-zero-robotics-galactic-greenhouse-finalists.html">Read more</a>
-          </div>
-        </article>
+    <main id="main">
+      <header class="page-top"><h1 data-rise>Blog</h1></header>
+      <section class="posts" aria-label="Posts">
+        <a class="post" href="./posts/we-won-congressional-app-challenge-cofire.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/cofire.webp" srcset="../assets/images/web/cofire-sm.webp 720w, ../assets/images/web/cofire.webp 1800w" sizes="94vw" width="1800" height="994" alt="COFIRE homepage with its name over a grid map and the tagline Colorado drought and fire-spread conditions" style="--op: 50% 50%" decoding="async" /></div>
+          <time>Dec 2026</time>
+          <h2>We Won the Congressional App Challenge</h2>
+          <p>My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead.</p>
+        </a>
+        <a class="post" href="./posts/fourth-place-fbla-nlc-pawpal-xr.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/fbla-trophies.webp" srcset="../assets/images/web/fbla-trophies-sm.webp 720w, ../assets/images/web/fbla-trophies.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1200" alt="Evan Saran and Aryan Senthilkumar holding their trophies in front of an FBLA backdrop" style="--op: 50% 35%" loading="lazy" decoding="async" /></div>
+          <time>Dec 2026</time>
+          <h2>We Won Fourth Place at FBLA Nationals</h2>
+          <p>Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator.</p>
+        </a>
+        <a class="post" href="./posts/divergent-teams-hackathon-shelfsync.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/microsoft.webp" srcset="../assets/images/web/microsoft-sm.webp 720w, ../assets/images/web/microsoft.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1200" alt="Evan and a teammate beside the Microsoft sign at the Atlanta office" style="--op: 50% 40%" loading="lazy" decoding="async" /></div>
+          <time>Apr 2026</time>
+          <h2>We Won the Divergent Teams Hackathon</h2>
+          <p>First place in the finance pathway at Microsoft Atlanta with ShelfSync — dynamic pricing, brand-funded discounts at the register, and nationals ahead.</p>
+        </a>
+        <a class="post" href="./posts/first-place-and-first-honors-gsef.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/gsef.webp" srcset="../assets/images/web/gsef-sm.webp 720w, ../assets/images/web/gsef.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1202" alt="Evan holding first-place ribbons and certificates in front of his science fair board at GSEF" style="--op: 60% 40%" loading="lazy" decoding="async" /></div>
+          <time>Mar 2026</time>
+          <h2>First Place and 1st Honors at GSEF</h2>
+          <p>I took 1st Place in my category and earned 1st Honors at GSEF, and I’m already motivated to come back stronger next year.</p>
+        </a>
+        <a class="post" href="./posts/we-won-first-place-gastc-with-cricket-coach.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/cricket-analysis.webp" srcset="../assets/images/web/cricket-analysis-sm.webp 720w, ../assets/images/web/cricket-analysis.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1184" alt="Cricket Coach results page showing a pose overlay on a batter next to coaching tips" style="--op: 20% 60%" loading="lazy" decoding="async" /></div>
+          <time>Mar 2026</time>
+          <h2>We Won First Place at GASTC with Cricket Coach</h2>
+          <p>Shivam and I took first place at GASTC with Cricket Coach, and here’s how we built pose-to-coaching metrics and why the feedback mattered.</p>
+        </a>
+        <a class="post" href="./posts/we-won-cyberwave-hackathon.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/cyberwave.webp" srcset="../assets/images/web/cyberwave-sm.webp 720w, ../assets/images/web/cyberwave.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1872" alt="Evan and Shivam holding their prizes at the Cyberwave hackathon" style="--op: 50% 22%" loading="lazy" decoding="async" /></div>
+          <time>Mar 2026</time>
+          <h2>We Won the Cyberwave Hackathon</h2>
+          <p>Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios.</p>
+        </a>
+        <a class="post" href="./posts/mit-zero-robotics-finals-third-place-alliance-10.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/zero-robotics.webp" srcset="../assets/images/web/zero-robotics-sm.webp 720w, ../assets/images/web/zero-robotics.webp 1219w" sizes="(max-width: 767px) 94vw, 47vw" width="1219" height="1014" alt="MIT Zero Robotics Finals bracket" loading="lazy" decoding="async" /></div>
+          <time>Mar 2026</time>
+          <h2>MIT Zero Robotics Finals: 3rd Place Internationally (Alliance 10)</h2>
+          <p>How we finished 3rd place internationally in the MIT Zero Robotics Finals as Alliance 10.</p>
+        </a>
+        <a class="post" href="./posts/volsurf-implied-volatility-surface.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/volsurf-surface.webp" srcset="../assets/images/web/volsurf-surface-sm.webp 720w, ../assets/images/web/volsurf-surface.webp 1563w" sizes="(max-width: 767px) 94vw, 47vw" width="1563" height="984" alt="VolSurf 3D implied volatility surface" style="--op: 45% 50%" loading="lazy" decoding="async" /></div>
+          <time>Feb 2026</time>
+          <h2>Building VolSurf and Getting Into Quant</h2>
+          <p>Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I&#x27;m enjoying quant so far.</p>
+        </a>
+        <a class="post" href="./posts/qualifying-for-gsef-frost-drought-ml.html">
+          <div class="post-pic" data-reveal><img src="../assets/images/web/county-board.webp" srcset="../assets/images/web/county-board-sm.webp 720w, ../assets/images/web/county-board.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1350" alt="Evan standing beside his Beyond the Forecast science fair board" style="--op: 60% 30%" loading="lazy" decoding="async" /></div>
+          <time>Feb 2026</time>
+          <h2>Qualifying for GSEF with Field-Scale Frost &amp; Drought Forecasting</h2>
+          <p>How I qualified for the Georgia Science and Engineering Fair from my county fair with a high-resolution ML system for frost and drought prediction, and how I plan to refine it.</p>
+        </a>
+      </section>
+      <section class="words">
+        <h2>More writing</h2>
+        <ul data-up>
+          <li><a href="./posts/i-qualified-for-fbla-national-leadership-conference.html"><span>I Qualified for the FBLA National Leadership Conference</span><time>Mar 2026</time></a></li>
+          <li><a href="./posts/building-nodal-decentralized-compute-commons.html"><span>Building Nodal: A Decentralized Compute Commons</span><time>Feb 2026</time></a></li>
+          <li><a href="./posts/navier-stokes-webgpu.html"><span>Building a 2D Fluid Sim in the Browser with WebGPU</span><time>Feb 2026</time></a></li>
+          <li><a href="./posts/mit-zero-robotics-galactic-greenhouse-finalists.html"><span>MIT Zero Robotics: Galactic Greenhouse — How We Became Finalists</span><time>Jan 2026</time></a></li>
+        </ul>
       </section>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Home</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../assets/js/vendor/gsap.min.js"></script>
-    <script src="../assets/js/vendor/ScrollTrigger.min.js"></script>
-    <script src="../assets/js/main.js?v=202623"></script>
   </body>
 </html>

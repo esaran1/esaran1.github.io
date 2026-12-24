@@ -2,120 +2,90 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>We Won the Congressional App Challenge | Evan Saran</title>
-    <meta
-      name="description"
-      content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead."
-    />
+    <meta name="description" content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="We Won the Congressional App Challenge" />
-    <meta
-      property="og:description"
-      content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead."
-    />
+    <meta property="og:description" content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/posts/we-won-congressional-app-challenge-cofire.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/cofire.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../../blog/rss.xml" />
+    <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2" />
+    <script defer src="../../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../../index.html">Home</a>
-          <a class="hover:text-black" href="../index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html" data-go="Blog">Blog</a> <span>Dec 2026</span> <span>1 min read</span></p>
+          <h1 data-rise>We Won the Congressional App Challenge</h1>
 
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">App Challenge</span>
-            <span class="badge badge-muted">Competition</span>
-            <span class="badge badge-muted">COFIRE</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">We Won the Congressional App Challenge</h1>
-          <p class="text-[color:var(--muted)]">Dec 2026 · 1 min read</p>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <figure class="w-full mb-2">
-            <img
-              src="../../assets/images/Screenshot%202026-12-23%20at%208.08.38%E2%80%AFPM.png"
-              alt="COFIRE homepage showing the app's name over a grid map, with the tagline Colorado drought and fire-spread conditions"
-              width="2994"
-              height="1654"
-              class="w-full h-auto rounded-[var(--radius)] border border-[color:var(--border)]"
-              loading="lazy"
-            />
-          </figure>
-          <p>
-            My team and I won the 2026 Congressional App Challenge with <a class="underline" href="https://cofire.vercel.app/" target="_blank" rel="noopener noreferrer">COFIRE</a>!
+      <figure class="art-hero">
+        <img src="../../assets/images/web/cofire.webp" srcset="../../assets/images/web/cofire-sm.webp 720w, ../../assets/images/web/cofire.webp 1800w" sizes="94vw" width="1800" height="994" alt="COFIRE homepage with its name over a grid map and the tagline Colorado drought and fire-spread conditions" style="--op: 50% 50%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<p>
+            My team and I won the 2026 Congressional App Challenge with <a href="https://cofire.vercel.app/" rel="noopener noreferrer" target="_blank">COFIRE</a>!
           </p>
-          <p>
+<p>
             COFIRE forecasts drought and fire-spread conditions in Colorado, 2 to 8 weeks ahead. It doesn't predict where a
             fire will start. It looks at whether conditions are lining up to let one spread, while there's still time to prepare.
           </p>
-          <p>
+<p>
             You can explore the forecasts on a map of Denver, the watersheds that supply its water, and Larimer and Pueblo
             counties. There's also a weekly brief in English and Spanish, plus a checklist for getting your home ready.
           </p>
-          <p>
+<p>
             The part I like most is that COFIRE is upfront about what it doesn't know. We held back 2026 data to test
             the forecasts, and they were less reliable further out. Where a forecast didn't pass its check, the app says so
             instead of showing a number we can't stand behind.
           </p>
-          <p>
-            Thank you to my teammates and everyone who supported us. You can <a class="underline" href="https://cofire.vercel.app/" target="_blank" rel="noopener noreferrer">try COFIRE here</a>.
+<p>
+            Thank you to my teammates and everyone who supported us. You can <a href="https://cofire.vercel.app/" rel="noopener noreferrer" target="_blank">try COFIRE here</a>.
           </p>
-        </section>
+</section>
+        </div>
       </article>
+      <a class="next" href="fourth-place-fbla-nlc-pawpal-xr.html">
+        <div class="next-pic"><img src="../../assets/images/web/fbla-trophies.webp" srcset="../../assets/images/web/fbla-trophies-sm.webp 720w, ../../assets/images/web/fbla-trophies.webp 1800w" sizes="94vw" width="1800" height="1200" alt="" style="--op: 50% 35%" loading="lazy" decoding="async" /></div>
+        <span>Next post</span>
+        <strong>We Won Fourth Place at FBLA Nationals</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../../assets/js/main.js?v=202623"></script>
   </body>
 </html>
-

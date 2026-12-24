@@ -2,331 +2,219 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-bind="name">Your Name</title>
-    <meta name="description" content="Personal site, accomplishments, and writing." />
-    <meta property="og:title" content="Your Name" />
-    <meta property="og:description" content="Personal site, accomplishments, and writing." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evan Saran | AI, ML, and robotics</title>
+    <meta name="description" content="Evan Saran is a high schooler at Northview High School building projects in AI, ML, and robotics." />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta property="og:title" content="Evan Saran | AI, ML, and robotics" />
+    <meta property="og:description" content="Evan Saran is a high schooler at Northview High School building projects in AI, ML, and robotics." />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./assets/css/styles.css?v=202640" />
+    <meta property="og:url" content="https://esaran1.github.io/" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="./blog/rss.xml" />
+    <link rel="preload" href="./assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}var n=(performance.getEntriesByType("navigation")[0]||{}).type;if(!location.hash&&n!=="back_forward"&&(n==="reload"||!s.getItem("seen")))d.classList.add("intro")}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="./assets/css/styles.css?v=2" />
+    <script defer src="./assets/js/vendor/gsap.min.js"></script>
+    <script defer src="./assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="./assets/js/vendor/lenis.min.js"></script>
+    <script defer src="./assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen home-page">
-    <header class="glass">
-      <div class="site-nav-shell">
-        <a href="./index.html" class="taste-brand" data-profile-brand>
-          <img src="./assets/images/evanpfp.png" alt="" width="32" height="32" />
-          <span data-bind="name">Your Name</span>
-        </a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="./index.html" aria-current="page">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="./blog/index.html">Blog</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="#projects">Projects</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="./index.html">Home</a>
-          <a class="hover:text-black" href="./blog/index.html">Blog</a>
-          <a class="hover:text-black" href="#projects">Projects</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="./index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="./index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="./blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
-
-    <main>
-      <!-- Vertical orbital opener: the first viewport stays composed while
-           project previews rotate along a right-edge arc as the page scrolls. -->
-      <section id="showcase" class="taste-hero orbital-hero" aria-labelledby="landing-title" data-orbital-hero>
-        <div class="taste-hero-inner">
-          <div class="taste-hero-copy">
-            <span class="taste-announcement">Open to collab</span>
-            <h1 id="landing-title" class="taste-hero-title" data-bind="name">Your Name</h1>
-            <p class="taste-hero-accent" data-bind="tagline">AI • ML • Robotics</p>
-            <p class="taste-hero-bio" data-bind="bio">
-              Short bio placeholder. Share your focus areas, what you love building, and the impact you want to make.
-            </p>
-            <div class="taste-hero-actions">
-              <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">View GitHub</a>
-              <a class="btn btn-outline" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">Connect on LinkedIn</a>
-              <a class="btn btn-ghost" href="./blog/index.html">Read the blog</a>
-            </div>
+    <main id="main">
+      <section class="hero" aria-label="Introduction">
+        <div class="hero-cards">
+          <div class="hcard" data-word="Climate" style="--x: 27%; --y: 10%; --wd: 17vw; --ar: 16/10; --ro: 3deg; --mx: 40%; --my: 8.5%; --mw: 40vw">
+            <a href="blog/posts/we-won-congressional-app-challenge-cofire.html"><img src="assets/images/web/cofire.webp" srcset="assets/images/web/cofire-sm.webp 720w, assets/images/web/cofire.webp 1800w" sizes="(max-width: 767px) 44vw, 22vw" width="1800" height="994" alt="COFIRE homepage with its name over a grid map and the tagline Colorado drought and fire-spread conditions" style="--op: 50% 50%" decoding="async" /></a>
           </div>
-
-          <div class="orbital-stage" data-orbital-stage aria-label="Selected project previews">
-            <div class="orbital-wheel" data-orbital-wheel>
-              <a class="orbital-card" href="./projects/cleartext.html" data-orbital-card data-label="ClearText" data-subtitle="Document intelligence · 2026">
-                <img
-                  src="./assets/images/showcase/cleartext.jpg"
-                  alt="ClearText interface turning a dense document into cited, plain-language guidance"
-                  width="1280"
-                  height="797"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                />
-              </a>
-              <a class="orbital-card" href="./blog/posts/first-place-and-first-honors-gsef.html" data-orbital-card data-label="First place at GSEF" data-subtitle="Science fair · 2026">
-                <img
-                  src="./assets/images/showcase/gsef-win.jpg"
-                  alt="Evan at his science fair board holding first-place ribbons and certificates at GSEF"
-                  width="1400"
-                  height="933"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-              <a class="orbital-card" href="./blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" data-orbital-card data-label="Fourth place at FBLA" data-subtitle="PawPal XR · 2026">
-                <img
-                  src="./assets/images/showcase/fbla-trophies.jpg"
-                  alt="Evan and Aryan holding their trophies in front of an FBLA backdrop"
-                  width="1400"
-                  height="933"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-              <a class="orbital-card" href="./blog/posts/divergent-teams-hackathon-shelfsync.html" data-orbital-card data-label="Divergent Teams Hackathon" data-subtitle="First place, finance · 2026">
-                <img
-                  src="./assets/images/showcase/divergent-win.jpg"
-                  alt="Evan and his teammate at the Microsoft Atlanta office after winning the Divergent Teams Hackathon"
-                  width="1275"
-                  height="850"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-              <a class="orbital-card" href="./blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" data-orbital-card data-label="On stage at FBLA NLC" data-subtitle="National Leadership Conference · 2026">
-                <img
-                  src="./assets/images/showcase/fbla-stage.jpg"
-                  alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference"
-                  width="1400"
-                  height="933"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-              <a class="orbital-card" href="./projects/cricket-coach.html" data-orbital-card data-label="Cricket Coach" data-subtitle="Sports analytics · 2026">
-                <img
-                  src="./assets/images/showcase/cricket-coach.jpg"
-                  alt="Cricket Coach landing page for uploading a clip and getting technique feedback"
-                  width="1280"
-                  height="846"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-            </div>
-            <div class="orbital-caption" aria-live="polite">
-              <span>Selected project</span>
-              <strong data-orbital-title>ClearText</strong>
-              <small data-orbital-subtitle>Document intelligence · 2026</small>
-            </div>
+          <div class="hcard" data-word="Research" style="--x: 76%; --y: 12%; --wd: 17vw; --ar: 3/2; --ro: 5deg; --mx: 53%; --my: 23%; --mw: 40vw">
+            <a href="blog/posts/first-place-and-first-honors-gsef.html"><img src="assets/images/web/gsef.webp" srcset="assets/images/web/gsef-sm.webp 720w, assets/images/web/gsef.webp 1800w" sizes="(max-width: 767px) 44vw, 22vw" width="1800" height="1202" alt="Evan holding first-place ribbons and certificates in front of his science fair board at GSEF" style="--op: 60% 40%" decoding="async" /></a>
           </div>
-          <noscript>
-            <div class="orbital-fallback">
-              <a href="./projects/cleartext.html">
-                <img src="./assets/images/showcase/cleartext.jpg" alt="ClearText interface" width="1280" height="797" />
-              </a>
-            </div>
-          </noscript>
+          <div class="hcard" data-word="ML" style="--x: 53%; --y: 13%; --wd: 14vw; --ar: 3/2; --ro: -3deg; --mx: 14%; --my: 29%; --mw: 32vw">
+            <a href="projects/cricket-coach.html"><img src="assets/images/web/cricket-analysis.webp" srcset="assets/images/web/cricket-analysis-sm.webp 720w, assets/images/web/cricket-analysis.webp 1800w" sizes="(max-width: 767px) 44vw, 22vw" width="1800" height="1184" alt="Cricket Coach results page showing a pose overlay on a batter next to coaching tips" style="--op: 20% 60%" decoding="async" /></a>
+          </div>
+          <div class="hcard" data-word="Finance" style="--x: 4%; --y: 60%; --wd: 15vw; --ar: 3/2; --ro: 4deg; --mx: 5%; --my: 74%; --mw: 33vw">
+            <a href="projects/volsurf.html"><img src="assets/images/web/volsurf-surface.webp" srcset="assets/images/web/volsurf-surface-sm.webp 720w, assets/images/web/volsurf-surface.webp 1563w" sizes="(max-width: 767px) 44vw, 22vw" width="1563" height="984" alt="VolSurf 3D implied volatility surface" style="--op: 45% 50%" decoding="async" /></a>
+          </div>
+          <div class="hcard" data-word="Hackathons" style="--x: 15.5%; --y: 76%; --wd: 17vw; --ar: 3/2; --ro: -4deg; --mx: 26%; --my: 86%; --mw: 38vw">
+            <a href="blog/posts/divergent-teams-hackathon-shelfsync.html"><img src="assets/images/web/microsoft.webp" srcset="assets/images/web/microsoft-sm.webp 720w, assets/images/web/microsoft.webp 1800w" sizes="(max-width: 767px) 44vw, 22vw" width="1800" height="1200" alt="Evan and a teammate beside the Microsoft sign at the Atlanta office" style="--op: 50% 40%" decoding="async" /></a>
+          </div>
+          <div class="hcard" data-word="Programming" style="--x: 72%; --y: 63%; --wd: 22vw; --ar: 3/2; --ro: -3deg; --mx: 51%; --my: 72%; --mw: 44vw">
+            <a href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html"><img src="assets/images/web/fbla-stage.webp" srcset="assets/images/web/fbla-stage-sm.webp 720w, assets/images/web/fbla-stage.webp 1800w" sizes="(max-width: 767px) 44vw, 22vw" width="1800" height="1200" alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference" style="--op: 50% 40%" decoding="async" /></a>
+          </div>
+          <div class="hcard" style="--x: 7%; --y: 13%; --wd: 12.5vw; --ar: 4/5; --ro: -5deg; --mx: 6%; --my: 10%; --mw: 27vw">
+            <a href="#about"><img src="assets/images/web/portrait.webp" srcset="assets/images/web/portrait-sm.webp 720w, assets/images/web/portrait.webp 1122w" sizes="(max-width: 767px) 44vw, 22vw" width="1122" height="1402" alt="Evan Saran in a navy suit" style="--op: 50% 20%" decoding="async" /></a>
+          </div>
+        </div>
+        <div class="hero-core">
+          <h1 class="hero-name">Evan Saran</h1>
+          <p class="hero-sub">I'm a high schooler passionate about AI, ML, and robotics. I compete, build projects, and document the journey here.</p>
+          <div class="hero-cta"><a class="btn btn-solid" href="#projects"><span class="roll"><span data-t="See projects">See projects</span></span></a><a class="btn" href="blog/index.html" data-go="Blog"><span class="roll"><span data-t="Read the blog">Read the blog</span></span></a></div>
         </div>
       </section>
-      <section id="projects" class="container mx-auto px-6 py-16 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div class="space-y-2">
-            <p class="eyebrow">All projects</p>
-            <h2 class="section-title">Highlights from recent work</h2>
-          </div>
+
+      <section class="bio" id="about" aria-label="About">
+        <p>I am currently a Junior <span class="pill"><img src="assets/images/web/portrait.webp" srcset="assets/images/web/portrait-sm.webp 720w, assets/images/web/portrait.webp 1122w" sizes="180px" width="1122" height="1402" alt="" style="--op: 50% 20%" loading="lazy" decoding="async" /></span> at Northview High School. I have done research <span class="pill"><img src="assets/images/web/gsef.webp" srcset="assets/images/web/gsef-sm.webp 720w, assets/images/web/gsef.webp 1800w" sizes="180px" width="1800" height="1202" alt="" style="--op: 70% 20%" loading="lazy" decoding="async" /></span> at Stanford, Harvard, Yale, CMU, and Georgia Tech. Some of my hobbies are playing soccer and <span class="pill"><img src="assets/images/web/cricket-analysis.webp" srcset="assets/images/web/cricket-analysis-sm.webp 720w, assets/images/web/cricket-analysis.webp 1800w" sizes="180px" width="1800" height="1184" alt="" style="--op: 20% 60%" loading="lazy" decoding="async" /></span> cricket.</p>
+      </section>
+
+      <section class="work" id="projects" aria-label="Projects">
+        <div class="work-frame" aria-hidden="true">
+          <img src="assets/images/web/cofire.webp" srcset="assets/images/web/cofire-sm.webp 720w, assets/images/web/cofire.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="994" alt="COFIRE homepage with its name over a grid map and the tagline Colorado drought and fire-spread conditions" style="--op: 50% 50%" decoding="async" />
+          <img src="assets/images/web/pawpal-home.webp" srcset="assets/images/web/pawpal-home-sm.webp 720w, assets/images/web/pawpal-home.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1125" alt="PawPal XR welcome screen: Adopt a pet, master your money, and watch them grow" style="--op: 50% 50%" loading="lazy" decoding="async" />
+          <img src="assets/images/web/cricket-analysis.webp" srcset="assets/images/web/cricket-analysis-sm.webp 720w, assets/images/web/cricket-analysis.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1184" alt="Cricket Coach results page showing a pose overlay on a batter next to coaching tips" style="--op: 50% 0%" loading="lazy" decoding="async" />
+          <img src="assets/images/web/cleartext.webp" srcset="assets/images/web/cleartext-sm.webp 720w, assets/images/web/cleartext.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1122" alt="ClearText interface with a box for pasting a document and a quick start guide" style="--op: 50% 0%" loading="lazy" decoding="async" />
+          <img src="assets/images/web/volsurf-surface.webp" srcset="assets/images/web/volsurf-surface-sm.webp 720w, assets/images/web/volsurf-surface.webp 1563w" sizes="(max-width: 767px) 94vw, 47vw" width="1563" height="984" alt="VolSurf 3D implied volatility surface" style="--op: 50% 50%" loading="lazy" decoding="async" />
+          <img src="assets/images/web/county-board.webp" srcset="assets/images/web/county-board-sm.webp 720w, assets/images/web/county-board.webp 1800w" sizes="(max-width: 767px) 94vw, 47vw" width="1800" height="1350" alt="Evan standing beside his Beyond the Forecast science fair board" style="--op: 50% 40%" loading="lazy" decoding="async" />
         </div>
-        <div class="project-list">
-          <!-- Featured lead project -->
-          <article class="project-featured project-item">
-            <div class="space-y-3">
-              <p class="text-sm text-[color:var(--muted)]">Document intelligence</p>
-              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">ClearText: Evidence-Constrained, Local-First Document Intelligence</h3>
-              <div class="flex gap-2 flex-wrap pt-1">
-                <span class="badge">NLP</span>
-                <span class="badge badge-muted">AI Safety</span>
-              </div>
-            </div>
-            <div class="space-y-5">
-              <p class="text-[color:var(--text-soft)] leading-relaxed">
-                Local-first NLP pipeline with fact-only generation, containerized stages, Kubernetes scaling, and CPU-optimized inference.
-              </p>
-              <div class="flex gap-4 flex-wrap text-sm">
-                <a class="btn btn-outline" href="./projects/cleartext.html" aria-label="Read more about ClearText">Read more</a>
-                <a class="btn btn-ghost" href="https://github.com/your-handle/cleartext" aria-label="ClearText GitHub repository">GitHub</a>
-              </div>
-            </div>
-          </article>
+        <p class="work-note" aria-hidden="true">Drought and wildfire forecasting</p>
+        <div class="work-side">
+          <h2>Projects</h2>
+          <ul class="work-list">
+            <li><a class="on" href="blog/posts/we-won-congressional-app-challenge-cofire.html" data-view="view-cofire" data-kind="Drought and wildfire forecasting"><span>COFIRE</span></a></li>
+            <li><a href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" data-view="view-pawpal" data-kind="Virtual pet and money simulator"><span>PawPal XR</span></a></li>
+            <li><a href="projects/cricket-coach.html" data-view="view-cricket" data-kind="Sports analytics"><span>Cricket Coach</span></a></li>
+            <li><a href="projects/cleartext.html" data-view="view-cleartext" data-kind="Document intelligence"><span>ClearText</span></a></li>
+            <li><a href="projects/volsurf.html" data-view="view-volsurf" data-kind="Options and quantitative finance"><span>VolSurf</span></a></li>
+            <li><a href="projects/frost-drought-prediction-ml.html" data-view="view-frost" data-kind="Climate machine learning"><span>Frost &amp; Drought</span></a></li>
+          </ul>
+        </div>
+      </section>
 
-          <!-- Standard rows -->
-          <a class="project-row project-item" href="./projects/limit-order-book-trading-simulator.html" aria-label="Read more about Limit Order Book Trading Simulator">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">RL infrastructure</p>
-              <h3 class="text-lg font-semibold tracking-tight">Limit Order Book Trading Simulator</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">Systems</span><span class="badge badge-muted">RL</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Distributed simulator and evaluation stack for RL agents with Gym-style APIs, metrics logging, and Kubernetes orchestration.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+      <section class="wins" id="accomplishments" aria-label="Wins">
+        <div class="wins-track">
+          <h2>Wins</h2>
+          <a class="win" href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" style="--wd: min(54vw, 94svh); --ar: 3/2; --mt: 0; --mw: 84vw">
+            <span class="win-pic"><img src="assets/images/web/fbla-stage.webp" srcset="assets/images/web/fbla-stage-sm.webp 720w, assets/images/web/fbla-stage.webp 1800w" sizes="(max-width: 767px) 80vw, 54vw" width="1800" height="1200" alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference" style="--op: 50% 40%" loading="lazy" decoding="async" /></span>
+            <h3>Fourth place at nationals</h3>
+            <p>FBLA National Leadership Conference, with Aryan Senthilkumar</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/volsurf.html" aria-label="Read more about VolSurf">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Options &amp; quant</p>
-              <h3 class="text-lg font-semibold tracking-tight">VolSurf: Implied Volatility Surface Explorer</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">Quant</span><span class="badge badge-muted">Options</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Web app to build and visualize IV surfaces across strike and expiry: 3D view, Greeks, put–call parity, smile vs smirk. Black–Scholes and IV solver implemented in-project; FastAPI + React.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/we-won-congressional-app-challenge-cofire.html" style="--wd: min(58vw, 101svh); --ar: 16/9; --mt: 0; --mw: 82vw">
+            <span class="win-pic"><img src="assets/images/web/cofire.webp" srcset="assets/images/web/cofire-sm.webp 720w, assets/images/web/cofire.webp 1800w" sizes="(max-width: 767px) 80vw, 58vw" width="1800" height="994" alt="COFIRE homepage with its name over a grid map and the tagline Colorado drought and fire-spread conditions" style="--op: 50% 50%" loading="lazy" decoding="async" /></span>
+            <h3>Winner</h3>
+            <p>Congressional App Challenge, with COFIRE</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/navier-stokes-webgpu.html" aria-label="Read more about Navier–Stokes WebGPU">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Graphics / simulation</p>
-              <h3 class="text-lg font-semibold tracking-tight">Navier–Stokes WebGPU</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">WebGPU</span><span class="badge badge-muted">Graphics</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Real-time 2D incompressible fluid in the browser via raw WebGPU and WGSL. Stam’s Stable Fluids; click-drag to inject dye and velocity. No Three.js: compute and render pipelines from scratch.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/divergent-teams-hackathon-shelfsync.html" style="--wd: min(42vw, 73svh); --ar: 3/2; --mt: -9vh; --mw: 78vw">
+            <span class="win-pic"><img src="assets/images/web/microsoft.webp" srcset="assets/images/web/microsoft-sm.webp 720w, assets/images/web/microsoft.webp 1800w" sizes="(max-width: 767px) 80vw, 42vw" width="1800" height="1200" alt="Evan and a teammate beside the Microsoft sign at the Atlanta office" style="--op: 50% 40%" loading="lazy" decoding="async" /></span>
+            <h3>First place, finance pathway</h3>
+            <p>Divergent Teams Hackathon at Microsoft Atlanta</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/frost-drought-prediction-ml.html" aria-label="Read more about Frost and Drought Prediction with ML">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Climate forecasting</p>
-              <h3 class="text-lg font-semibold tracking-tight">Frost & Drought Prediction with ML</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">ML</span><span class="badge badge-muted">Data</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Fine-scale (10–30 m) frost and drought forecasting with fused satellite + reanalysis data, ConvLSTM transfer learning, and SHAP interpretability.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/first-place-and-first-honors-gsef.html" style="--wd: min(52vw, 91svh); --ar: 3/2; --mt: 0; --mw: 78vw">
+            <span class="win-pic"><img src="assets/images/web/gsef.webp" srcset="assets/images/web/gsef-sm.webp 720w, assets/images/web/gsef.webp 1800w" sizes="(max-width: 767px) 80vw, 52vw" width="1800" height="1202" alt="Evan holding first-place ribbons and certificates in front of his science fair board at GSEF" style="--op: 60% 40%" loading="lazy" decoding="async" /></span>
+            <h3>First place and 1st Honors</h3>
+            <p>Georgia Science &amp; Engineering Fair</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/accentcoach.html" aria-label="Read more about the AI-Driven Pronunciation Feedback Platform">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Speech ML</p>
-              <h3 class="text-lg font-semibold tracking-tight">AI-Driven Pronunciation Feedback Platform</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">Speech</span><span class="badge badge-muted">Platform</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Full-stack platform with modular audio scoring services, workflow orchestration, and scalable Kubernetes deployment.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/we-won-first-place-gastc-with-cricket-coach.html" style="--wd: min(38vw, 66svh); --ar: 4/3; --mt: -5vh; --mw: 74vw">
+            <span class="win-pic"><img src="assets/images/web/cricket-analysis.webp" srcset="assets/images/web/cricket-analysis-sm.webp 720w, assets/images/web/cricket-analysis.webp 1800w" sizes="(max-width: 767px) 80vw, 38vw" width="1800" height="1184" alt="Cricket Coach results page showing a pose overlay on a batter next to coaching tips" style="--op: 20% 60%" loading="lazy" decoding="async" /></span>
+            <h3>First place</h3>
+            <p>Georgia Student Technology Competition, with Cricket Coach</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/table-tennis-ai-referee.html" aria-label="Read more about the Table Tennis Game Monitoring System">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Real-time vision</p>
-              <h3 class="text-lg font-semibold tracking-tight">Table Tennis Game Monitoring System</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">Computer Vision</span><span class="badge badge-muted">Real-time</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Low-latency CV pipeline for ball/paddle/table tracking with event detection and containerized inference services.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/we-won-cyberwave-hackathon.html" style="--wd: min(30vw, 52svh); --ar: 4/5; --mt: 0; --mw: 66vw">
+            <span class="win-pic"><img src="assets/images/web/cyberwave.webp" srcset="assets/images/web/cyberwave-sm.webp 720w, assets/images/web/cyberwave.webp 1800w" sizes="(max-width: 767px) 80vw, 30vw" width="1800" height="1872" alt="Evan and Shivam holding their prizes at the Cyberwave hackathon" style="--op: 50% 22%" loading="lazy" decoding="async" /></span>
+            <h3>Winner</h3>
+            <p>Cyberwave Hackathon, with Shivam</p>
           </a>
-
-          <a class="project-row project-item" href="./projects/cricket-coach.html" aria-label="Read more about the Cricket Technique Analysis Platform">
-            <div>
-              <p class="text-xs text-[color:var(--muted)] mb-1">Sports analytics</p>
-              <h3 class="text-lg font-semibold tracking-tight">Cricket Technique Analysis Platform</h3>
-              <div class="flex gap-2 flex-wrap mt-2 md:hidden">
-                <span class="badge">Motion</span><span class="badge badge-muted">ML</span>
-              </div>
-            </div>
-            <p class="text-sm text-[color:var(--muted)] leading-relaxed">
-              Vision-based coaching pipeline with kinematic feature extraction, event segmentation, and modular analysis services.
-            </p>
-            <span class="project-arrow hidden md:inline-flex items-center text-sm font-medium" aria-hidden="true">Read more →</span>
+          <a class="win" href="blog/posts/mit-zero-robotics-finals-third-place-alliance-10.html" style="--wd: min(40vw, 70svh); --ar: 6/5; --mt: 2vh; --mw: 74vw">
+            <span class="win-pic"><img src="assets/images/web/zero-robotics.webp" srcset="assets/images/web/zero-robotics-sm.webp 720w, assets/images/web/zero-robotics.webp 1219w" sizes="(max-width: 767px) 80vw, 40vw" width="1219" height="1014" alt="MIT Zero Robotics Finals bracket" loading="lazy" decoding="async" /></span>
+            <h3>Third place internationally</h3>
+            <p>MIT Zero Robotics Finals, Alliance 10</p>
           </a>
         </div>
       </section>
 
-      <section id="latest-post" class="container mx-auto px-6 pb-20 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div class="space-y-2">
-            <h2 class="section-title">Latest post</h2>
-          </div>
-          <a class="btn btn-outline" href="./blog/index.html">Go to blog</a>
+      <section class="latest" id="featured-post">
+        <div class="latest-stage">
+          <a class="latest-pic" href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" tabindex="-1" aria-hidden="true"><img src="assets/images/web/fbla-trophies.webp" srcset="assets/images/web/fbla-trophies-sm.webp 720w, assets/images/web/fbla-trophies.webp 1800w" sizes="100vw" width="1800" height="1200" alt="" style="--op: 50% 35%" loading="lazy" decoding="async" /></a>
         </div>
-        <article class="card flex flex-col md:flex-row md:items-center md:justify-between gap-6 p-6">
-          <div class="space-y-3">
-            <p class="text-sm text-[color:var(--muted)]">Dec 2026</p>
-            <h3 class="text-2xl font-semibold">
-              We Won the Congressional App Challenge
-            </h3>
-            <p class="text-sm text-[color:var(--muted)] max-w-2xl">
-              My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead.
-            </p>
-            <div class="flex gap-2 flex-wrap">
-              <span class="badge">App Challenge</span>
-              <span class="badge badge-muted">Competition</span>
-              <span class="badge badge-muted">COFIRE</span>
-            </div>
-          </div>
-          <div class="flex shrink-0 gap-3">
-            <a class="btn btn-secondary" href="./blog/index.html">All posts</a>
-            <a class="btn btn-primary" href="./blog/posts/we-won-congressional-app-challenge-cofire.html">Read</a>
-          </div>
-        </article>
+        <div class="latest-body" data-up>
+          <h2>We Won Fourth Place at FBLA Nationals</h2>
+          <p>Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator.</p>
+          <div class="row"><a class="btn btn-solid" href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html"><span class="roll"><span data-t="Read the post">Read the post</span></span></a><a class="btn" href="blog/index.html" data-go="Blog"><span class="roll"><span data-t="All posts">All posts</span></span></a></div>
+        </div>
       </section>
     </main>
 
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="./blog/index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <div class="view" role="dialog" aria-modal="true" aria-labelledby="view-title" data-lenis-prevent>
+      <div class="view-bg"></div>
+      <button class="btn view-close" type="button"><span class="roll"><span data-t="Close">Close</span></span></button>
+      <div class="view-in">
+        <h2 class="view-title" id="view-title"></h2>
+        <div class="view-shot"></div>
+        <div class="view-body"></div>
       </div>
-    </footer>
+    </div>
+    <template id="view-cofire">
+      <div class="view-text">
+        <p class="view-kind">Drought and wildfire forecasting</p>
+        <p class="view-desc">Forecasts drought and fire-spread conditions in Colorado, 2 to 8 weeks ahead, and says when a number can&#x27;t be trusted. My team won the 2026 Congressional App Challenge with it.</p>
+        <div class="view-links"><a class="btn btn-solid" href="blog/posts/we-won-congressional-app-challenge-cofire.html"><span class="roll"><span data-t="Read the story">Read the story</span></span></a><a class="btn" href="https://cofire.vercel.app/" target="_blank" rel="noopener"><span class="roll"><span data-t="Open the app">Open the app</span></span></a></div>
+      </div>
 
-    <script src="./assets/js/vendor/gsap.min.js"></script>
-    <script src="./assets/js/vendor/ScrollTrigger.min.js"></script>
-    <script src="./assets/js/main.js?v=202644"></script>
+    </template>
+    <template id="view-pawpal">
+      <div class="view-text">
+        <p class="view-kind">Virtual pet and money simulator</p>
+        <p class="view-desc">Adopt a 3D pet, work within a budget, and see how each care decision affects both your pet and your wallet. Aryan Senthilkumar and I placed fourth at FBLA nationals with it.</p>
+        <div class="view-links"><a class="btn btn-solid" href="blog/posts/fourth-place-fbla-nlc-pawpal-xr.html"><span class="roll"><span data-t="Read the story">Read the story</span></span></a><a class="btn" href="https://pawpalxr.vercel.app/" target="_blank" rel="noopener"><span class="roll"><span data-t="Open the app">Open the app</span></span></a></div>
+      </div>
+      <div class="view-more"><img src="assets/images/web/pawpal-care.webp" srcset="assets/images/web/pawpal-care-sm.webp 720w, assets/images/web/pawpal-care.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1125" alt="PawPal XR pet home screen with vitals, care score and budget score" style="--op: 50% 0%" loading="lazy" decoding="async" /><img src="assets/images/web/fbla-stage.webp" srcset="assets/images/web/fbla-stage-sm.webp 720w, assets/images/web/fbla-stage.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1200" alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference" style="--op: 50% 40%" loading="lazy" decoding="async" /></div>
+    </template>
+    <template id="view-cricket">
+      <div class="view-text">
+        <p class="view-kind">Sports analytics</p>
+        <p class="view-desc">Upload a batting or bowling clip and get a pose overlay, benchmarked metrics, and coaching tips. Shivam and I took first place at GASTC with it.</p>
+        <div class="view-links"><a class="btn btn-solid" href="projects/cricket-coach.html"><span class="roll"><span data-t="Read more">Read more</span></span></a></div>
+      </div>
+      <div class="view-more"><img src="assets/images/web/cricket-home.webp" srcset="assets/images/web/cricket-home-sm.webp 720w, assets/images/web/cricket-home.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1190" alt="Cricket Coach upload page with the headline Cleaner mechanics. Faster feedback. One replay." style="--op: 50% 20%" loading="lazy" decoding="async" /><img src="assets/images/web/cricket-metrics.webp" srcset="assets/images/web/cricket-metrics-sm.webp 720w, assets/images/web/cricket-metrics.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1182" alt="Cricket Coach metrics for shoulder alignment, head movement and knee symmetry" loading="lazy" decoding="async" /></div>
+    </template>
+    <template id="view-cleartext">
+      <div class="view-text">
+        <p class="view-kind">Document intelligence</p>
+        <p class="view-desc">Turns dense public-service documents into plain-language checklists, with each extracted fact linked to the exact text it came from. It runs locally, so libraries and schools can use it without the cloud.</p>
+        <div class="view-links"><a class="btn btn-solid" href="projects/cleartext.html"><span class="roll"><span data-t="Read more">Read more</span></span></a></div>
+      </div>
+
+    </template>
+    <template id="view-volsurf">
+      <div class="view-text">
+        <p class="view-kind">Options and quantitative finance</p>
+        <p class="view-desc">Builds implied volatility surfaces from option chains, with Greeks, term structure, and put-call parity checks. I wrote the pricing and the volatility solver from scratch.</p>
+        <div class="view-links"><a class="btn btn-solid" href="projects/volsurf.html"><span class="roll"><span data-t="Read more">Read more</span></span></a></div>
+      </div>
+      <div class="view-more"><img src="assets/images/web/volsurf-smile.webp" srcset="assets/images/web/volsurf-smile-sm.webp 720w, assets/images/web/volsurf-smile.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1046" alt="VolSurf charts of the volatility smile, term structure and put-call parity violations" loading="lazy" decoding="async" /><img src="assets/images/web/volsurf-summary.webp" srcset="assets/images/web/volsurf-summary-sm.webp 720w, assets/images/web/volsurf-summary.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="639" alt="VolSurf summary view with spot price and implied volatility statistics" loading="lazy" decoding="async" /></div>
+    </template>
+    <template id="view-frost">
+      <div class="view-text">
+        <p class="view-kind">Climate machine learning</p>
+        <p class="view-desc">Forecasts frost and drought risk at 10 to 30 m resolution from satellite, weather, and terrain data. It won first place in its category and 1st Honors at the Georgia Science &amp; Engineering Fair.</p>
+        <div class="view-links"><a class="btn btn-solid" href="projects/frost-drought-prediction-ml.html"><span class="roll"><span data-t="Read more">Read more</span></span></a></div>
+      </div>
+      <div class="view-more"><img src="assets/images/web/gsef.webp" srcset="assets/images/web/gsef-sm.webp 720w, assets/images/web/gsef.webp 1800w" sizes="(max-width: 1100px) 94vw, 1056px" width="1800" height="1202" alt="Evan holding first-place ribbons and certificates in front of his science fair board at GSEF" style="--op: 60% 40%" loading="lazy" decoding="async" /><img src="assets/images/web/roc-frost.webp" srcset="assets/images/web/roc-frost-sm.webp 720w, assets/images/web/roc-frost.webp 900w" sizes="(max-width: 1100px) 94vw, 1056px" width="900" height="750" alt="ROC curve for the frost prediction models" loading="lazy" decoding="async" /></div>
+    </template>
+
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="./index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="./blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
+      </div>
+      <p class="foot-name">Evan Saran</p>
+    </footer>
   </body>
 </html>

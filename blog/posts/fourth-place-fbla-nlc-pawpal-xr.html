@@ -2,131 +2,92 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>We Won Fourth Place at FBLA Nationals | Evan Saran</title>
-    <meta
-      name="description"
-      content="Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator."
-    />
+    <meta name="description" content="Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="We Won Fourth Place at FBLA Nationals" />
-    <meta
-      property="og:description"
-      content="Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator."
-    />
+    <meta property="og:description" content="Aryan Senthilkumar and I placed fourth at the FBLA National Leadership Conference with PawPal XR, a virtual pet and financial responsibility simulator." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/posts/fourth-place-fbla-nlc-pawpal-xr.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/fbla-trophies.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../../blog/rss.xml" />
+    <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2" />
+    <script defer src="../../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../../index.html">Home</a>
-          <a class="hover:text-black" href="../index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html" data-go="Blog">Blog</a> <span>Dec 2026</span> <span>1 min read</span></p>
+          <h1 data-rise>We Won Fourth Place at FBLA Nationals</h1>
 
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">FBLA</span>
-            <span class="badge badge-muted">Competition</span>
-            <span class="badge badge-muted">PawPal XR</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">We Won Fourth Place at FBLA Nationals</h1>
-          <p class="text-[color:var(--muted)]">Dec 2026 · 1 min read</p>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <figure class="w-full mb-2">
-            <img
-              src="../../assets/images/IMG_3175.png"
-              alt="Evan Saran and Aryan Senthilkumar holding their trophies in front of an FBLA backdrop"
-              width="1800"
-              height="1200"
-              class="w-full h-auto rounded-[var(--radius)] border border-[color:var(--border)]"
-              loading="lazy"
-            />
-          </figure>
-          <p>
+      <figure class="art-hero">
+        <img src="../../assets/images/web/fbla-trophies.webp" srcset="../../assets/images/web/fbla-trophies-sm.webp 720w, ../../assets/images/web/fbla-trophies.webp 1800w" sizes="94vw" width="1800" height="1200" alt="Evan Saran and Aryan Senthilkumar holding their trophies in front of an FBLA backdrop" style="--op: 50% 35%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<p>
             Aryan Senthilkumar and I won fourth place at the FBLA National Leadership Conference in San Antonio!
           </p>
-          <p>
+<p>
             Back in March, I wrote about
-            <a class="underline" href="./i-qualified-for-fbla-national-leadership-conference.html">qualifying for NLC in Introduction to Programming</a>.
+            <a href="./i-qualified-for-fbla-national-leadership-conference.html">qualifying for NLC in Introduction to Programming</a>.
             Getting to nationals was already a milestone, so walking across the stage with Aryan to accept a trophy was a great way to finish it.
           </p>
-          <p>
-            Our project was <a class="underline" href="https://pawpalxr.vercel.app/" target="_blank" rel="noopener noreferrer">PawPal XR</a>,
+<p>
+            Our project was <a href="https://pawpalxr.vercel.app/" rel="noopener noreferrer" target="_blank">PawPal XR</a>,
             a virtual pet simulator that teaches financial responsibility. You adopt a 3D pet, work within a budget, and see
             how each care decision affects both your pet and your wallet. Spending $25 on preventive care, for example, can
             save you from a $120 emergency later. At the end, a report scores how well you handled the care and the money.
           </p>
-          <figure class="w-full mb-2">
-            <img
-              src="../../assets/images/IMG_3176.png"
-              alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference"
-              width="1800"
-              height="1200"
-              class="w-full h-auto rounded-[var(--radius)] border border-[color:var(--border)]"
-              loading="lazy"
-            />
-          </figure>
-          <p>
+<figure data-reveal=""><img alt="Evan and Aryan accepting their fourth place trophy on stage at the FBLA National Leadership Conference" decoding="async" height="1200" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../../assets/images/web/fbla-stage.webp" srcset="../../assets/images/web/fbla-stage-sm.webp 720w, ../../assets/images/web/fbla-stage.webp 1800w" style="--op: 50% 40%" width="1800"/></figure>
+<p>
             Thank you to everyone who supported us along the way, and congratulations to Aryan. I couldn't have asked for a better teammate.
           </p>
-          <p>
-            You can <a class="underline" href="https://pawpalxr.vercel.app/" target="_blank" rel="noopener noreferrer">try PawPal XR here</a>.
+<p>
+            You can <a href="https://pawpalxr.vercel.app/" rel="noopener noreferrer" target="_blank">try PawPal XR here</a>.
           </p>
-        </section>
+</section>
+        </div>
       </article>
+      <a class="next" href="divergent-teams-hackathon-shelfsync.html">
+        <div class="next-pic"><img src="../../assets/images/web/microsoft.webp" srcset="../../assets/images/web/microsoft-sm.webp 720w, ../../assets/images/web/microsoft.webp 1800w" sizes="94vw" width="1800" height="1200" alt="" style="--op: 50% 40%" loading="lazy" decoding="async" /></div>
+        <span>Next post</span>
+        <strong>We Won the Divergent Teams Hackathon</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../../assets/js/main.js?v=202623"></script>
   </body>
 </html>
-

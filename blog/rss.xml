@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>Your Name — Blog</title>
-    <link>https://your-username.github.io/</link>
+    <title>Evan Saran: Blog</title>
+    <link>https://esaran1.github.io/</link>
     <description>Build logs, competition notes, and project deep-dives.</description>
     <language>en-us</language>
     <item>
@@ -84,8 +84,8 @@
     </item>
     <item>
       <title>MIT Zero Robotics: Galactic Greenhouse — How We Became Finalists</title>
-      <link>https://your-username.github.io/blog/posts/mit-zero-robotics-galactic-greenhouse-finalists.html</link>
-      <guid>https://your-username.github.io/blog/posts/mit-zero-robotics-galactic-greenhouse-finalists.html</guid>
+      <link>https://esaran1.github.io/blog/posts/mit-zero-robotics-galactic-greenhouse-finalists.html</link>
+      <guid>https://esaran1.github.io/blog/posts/mit-zero-robotics-galactic-greenhouse-finalists.html</guid>
       <pubDate>Mon, 06 Jan 2026 08:00:00 GMT</pubDate>
       <description>A quick story about our strategy, what we learned, and what made Galactic Greenhouse fun (and hard).</description>
     </item>

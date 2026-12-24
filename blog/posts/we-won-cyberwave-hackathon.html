@@ -2,129 +2,100 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>We Won the Cyberwave Hackathon | Evan Saran</title>
-    <meta
-      name="description"
-      content="Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios."
-    />
+    <meta name="description" content="Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="We Won the Cyberwave Hackathon" />
-    <meta
-      property="og:description"
-      content="The weekend we built a frontline training app for hostile customer interactions—and somehow walked away with first place."
-    />
+    <meta property="og:description" content="Shivam and I won the Cyberwave hackathon by building a web app to help people practice high-stress customer and interview scenarios." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/posts/we-won-cyberwave-hackathon.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/cyberwave.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../../blog/rss.xml" />
+    <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2" />
+    <script defer src="../../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../../index.html">Home</a>
-          <a class="hover:text-black" href="../index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html" data-go="Blog">Blog</a> <span>Mar 2026</span> <span>4 min read</span></p>
+          <h1 data-rise>We Won the Cyberwave Hackathon</h1>
 
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Hackathon</span>
-            <span class="badge badge-muted">Web App</span>
-            <span class="badge badge-muted">Team</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">
-            We Won the Cyberwave Hackathon
-          </h1>
-          <p class="text-[color:var(--muted)]">March 2026 · 4 min read</p>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <figure class="w-full mb-4">
-            <img
-              src="../../assets/images/IMG_6144.png"
-              alt="Photo from the Cyberwave hackathon"
-              class="w-full max-h-[420px] object-cover rounded-[var(--radius)] border border-[color:var(--border)]"
-              loading="lazy"
-            />
-          </figure>
-          <p>
+      <figure class="art-hero">
+        <img src="../../assets/images/web/cyberwave.webp" srcset="../../assets/images/web/cyberwave-sm.webp 720w, ../../assets/images/web/cyberwave.webp 1800w" sizes="94vw" width="1800" height="1872" alt="Evan and Shivam holding their prizes at the Cyberwave hackathon" style="--op: 50% 22%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<p>
             Shivam and I won the Cyberwave hackathon this weekend, and I’m still a little shocked.
           </p>
-          <p>
+<p>
             The app we built is for frontline workers. If you’ve ever worked retail or hospitality, you know that no one
             really prepares you for the hard parts of the job. You get thrown into situations with angry, hostile
             customers and you’re just supposed to figure it out. We wanted to change that.
           </p>
-          <p>
+<p>
             The idea is simple: you open the app, and you can either prep for an upcoming job interview or jump straight
             into a simulated hostile customer interaction. The simulation puts you in a real conversation with a
             difficult customer, and you have to work through it in real time. When it’s over, the app grades you on how
             well you de‑escalated the situation and helped resolve things. You get actual feedback, not just a thumbs up
             or down.
           </p>
-          <p>
+<p>
             The grading part was what I was most proud of. It’s one thing to simulate a tough conversation. It’s another
             to tell someone what they did well and what they could have handled differently. That’s the part that
             actually makes it useful.
           </p>
-          <p>
+<p>
             Hackathons are a weird kind of fun. You’re under pressure, making fast decisions, cutting scope constantly.
             Shivam and I had good chemistry and just kept building. By the time we submitted, we had something that felt
             real and purposeful.
           </p>
-          <p>
+<p>
             Winning was a bonus. Building something that could genuinely help someone walk into their first shift a
             little more prepared? That’s the part that stuck.
           </p>
-        </section>
+</section>
+        </div>
       </article>
+      <a class="next" href="mit-zero-robotics-finals-third-place-alliance-10.html">
+        <div class="next-pic"><img src="../../assets/images/web/zero-robotics.webp" srcset="../../assets/images/web/zero-robotics-sm.webp 720w, ../../assets/images/web/zero-robotics.webp 1219w" sizes="94vw" width="1219" height="1014" alt="" loading="lazy" decoding="async" /></div>
+        <span>Next post</span>
+        <strong>MIT Zero Robotics Finals: 3rd Place Internationally (Alliance 10)</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../../assets/js/main.js?v=202623"></script>
   </body>
 </html>

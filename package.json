@@ -1,7 +1,7 @@
 {
   "name": "esaran1.github.io",
   "version": "1.0.0",
-  "description": "- Update profile data (name, bio, social links) in `assets/js/main.js` under `siteData`. - Add a new blog post by copying an existing file in `blog/posts/`, then add a new card to `blog/index.html` with matching `data-*` attributes. - Enable Pages: Settings → Pages → Deploy from branch `main` and `/ (root)`.",
+  "description": "Personal site. Static HTML, styles in assets/css/styles.css, motion in assets/js/main.js. To add a post, copy a file in blog/posts/, then link it from blog/index.html and blog/rss.xml.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/esaran1/esaran1.github.io#readme",
   "dependencies": {
-    "gsap": "^3.14.2"
+    "gsap": "^3.14.2",
+    "lenis": "^1.3.32"
   }
 }

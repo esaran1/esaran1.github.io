@@ -2,106 +2,88 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Building Nodal: A Decentralized Compute Commons | Your Name</title>
-    <meta
-      name="description"
-      content="Building Nodal: A Decentralized Compute Commons."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building Nodal: A Decentralized Compute Commons | Evan Saran</title>
+    <meta name="description" content="Why I built Nodal to turn idle gaming GPUs into an open compute commons for academic and scientific causes." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="Building Nodal: A Decentralized Compute Commons" />
-    <meta property="og:description" content="Building Nodal: A Decentralized Compute Commons." />
+    <meta property="og:description" content="Why I built Nodal to turn idle gaming GPUs into an open compute commons for academic and scientific causes." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/posts/building-nodal-decentralized-compute-commons.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../../blog/rss.xml" />
+    <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2" />
+    <script defer src="../../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../../index.html">Home</a>
-          <a class="hover:text-black" href="../index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html" data-go="Blog">Blog</a> <span>Feb 2026</span></p>
+          <h1 class="long" data-rise>Building Nodal: A Decentralized Compute Commons</h1>
 
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Systems</span>
-            <span class="badge badge-muted">Distributed</span>
-            <span class="badge badge-muted">Open Source</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">Building Nodal: A Decentralized Compute Commons</h1>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <p>Building Nodal: A Decentralized Compute Commons</p>
-          <p>The AI revolution is here, but it has a hardware problem. The immense computational power required to train modern machine learning models has created a bottleneck. While well-funded enterprise companies can afford to spin up thousands of GPUs in the cloud, student researchers, non-profits, and high school robotics teams are being priced out of the future.</p>
-          <p>At the same time, millions of high-performance gaming PCs sit idle for hours every day, their powerful GPUs doing nothing.</p>
-          <p>I built Nodal to bridge this gap.</p>
-          <p>What is Nodal?</p>
-          <p>Nodal is an open-source, distributed computing network designed to democratize access to supercomputing. It allows anyone with a powerful PC to donate their idle computing time to verified academic and scientific causes.</p>
-          <p>Instead of a for-profit marketplace, Nodal is a "Compute Commons." We gamify the experience, allowing volunteers to earn leaderboard rankings and even verifiable community service hours for helping projects like university climate research or local high school robotics teams.</p>
-          <p>The Architecture: A Technical Deep Dive</p>
-          <p>Building a fault-tolerant, peer-to-peer network isn't just about connecting a frontend to a backend. It's a complex systems engineering challenge. Nodal is built on a modern, three-tier architecture designed for high concurrency and security.</p>
-          <p>The Control Plane (Frontend): A responsive Next.js web application that serves as the dashboard for both researchers submitting workloads and volunteers tracking their contributions.</p>
-          <p>The Matchmaking Hub (Backend): The central brain of the operation. Built with Python and FastAPI, it's a high-performance REST API that orchestrates the entire network, handling job queueing, node health checks, and result aggregation.</p>
-          <p>The Worker Daemon (Edge Node): A lightweight Python script that runs on the volunteer's host machine. It manages local resources, communicates with the Hub, and executes the actual computational tasks.</p>
-          <p>Solving the Hard Engineering Problems</p>
-          <p>The real challenge wasn't just building these components, but making them work together reliably at scale.</p>
-          <p>Preventing Race Conditions: In a distributed system, hundreds of nodes might ask for a job at the exact same millisecond. To prevent the same job from being assigned to multiple computers, I implemented PostgreSQL's FOR UPDATE SKIP LOCKED feature. This provides row-level database locking, ensuring a race-condition-free queue.</p>
-          <p>Handling Fault Tolerance: Consumer internet connections are unreliable. Laptops get closed; Wi-Fi drops. The Hub constantly monitors a heartbeat from every active node. If a node goes silent mid-computation, the system automatically detects the failure and re-queues the job to a healthy node, ensuring no work is ever lost.</p>
-          <p>Prioritizing Security with Sandboxing: The most critical challenge was security. Since volunteers are donating their personal machines, running untrusted code directly on their host OS was out of the question. I utilized the Docker Engine API to create a strict sandboxing environment. Every job runs inside an ephemeral, isolated Docker container with zero network access and strict resource limits. Once the computation is complete, the entire container is instantly destroyed.</p>
-          <p>What's Next?</p>
-          <p>Nodal is currently in its alpha stage, with a functional end-to-end prototype. The next steps involve expanding the platform's capabilities to support more complex, multi-node workloads and partnering with university research labs to begin beta testing with real-world scientific data.</p>
-          <p>Building Nodal has been an incredible journey into the world of distributed systems, containerization, and network security. It's a project that not only challenges me technically but also has the potential to make a real, positive impact on the scientific community.</p>
-        </section>
+        <div class="prose">
+<section>
+<p>Building Nodal: A Decentralized Compute Commons</p>
+<p>The AI revolution is here, but it has a hardware problem. The immense computational power required to train modern machine learning models has created a bottleneck. While well-funded enterprise companies can afford to spin up thousands of GPUs in the cloud, student researchers, non-profits, and high school robotics teams are being priced out of the future.</p>
+<p>At the same time, millions of high-performance gaming PCs sit idle for hours every day, their powerful GPUs doing nothing.</p>
+<p>I built Nodal to bridge this gap.</p>
+<p>What is Nodal?</p>
+<p>Nodal is an open-source, distributed computing network designed to democratize access to supercomputing. It allows anyone with a powerful PC to donate their idle computing time to verified academic and scientific causes.</p>
+<p>Instead of a for-profit marketplace, Nodal is a "Compute Commons." We gamify the experience, allowing volunteers to earn leaderboard rankings and even verifiable community service hours for helping projects like university climate research or local high school robotics teams.</p>
+<p>The Architecture: A Technical Deep Dive</p>
+<p>Building a fault-tolerant, peer-to-peer network isn't just about connecting a frontend to a backend. It's a complex systems engineering challenge. Nodal is built on a modern, three-tier architecture designed for high concurrency and security.</p>
+<p>The Control Plane (Frontend): A responsive Next.js web application that serves as the dashboard for both researchers submitting workloads and volunteers tracking their contributions.</p>
+<p>The Matchmaking Hub (Backend): The central brain of the operation. Built with Python and FastAPI, it's a high-performance REST API that orchestrates the entire network, handling job queueing, node health checks, and result aggregation.</p>
+<p>The Worker Daemon (Edge Node): A lightweight Python script that runs on the volunteer's host machine. It manages local resources, communicates with the Hub, and executes the actual computational tasks.</p>
+<p>Solving the Hard Engineering Problems</p>
+<p>The real challenge wasn't just building these components, but making them work together reliably at scale.</p>
+<p>Preventing Race Conditions: In a distributed system, hundreds of nodes might ask for a job at the exact same millisecond. To prevent the same job from being assigned to multiple computers, I implemented PostgreSQL's FOR UPDATE SKIP LOCKED feature. This provides row-level database locking, ensuring a race-condition-free queue.</p>
+<p>Handling Fault Tolerance: Consumer internet connections are unreliable. Laptops get closed; Wi-Fi drops. The Hub constantly monitors a heartbeat from every active node. If a node goes silent mid-computation, the system automatically detects the failure and re-queues the job to a healthy node, ensuring no work is ever lost.</p>
+<p>Prioritizing Security with Sandboxing: The most critical challenge was security. Since volunteers are donating their personal machines, running untrusted code directly on their host OS was out of the question. I utilized the Docker Engine API to create a strict sandboxing environment. Every job runs inside an ephemeral, isolated Docker container with zero network access and strict resource limits. Once the computation is complete, the entire container is instantly destroyed.</p>
+<p>What's Next?</p>
+<p>Nodal is currently in its alpha stage, with a functional end-to-end prototype. The next steps involve expanding the platform's capabilities to support more complex, multi-node workloads and partnering with university research labs to begin beta testing with real-world scientific data.</p>
+<p>Building Nodal has been an incredible journey into the world of distributed systems, containerization, and network security. It's a project that not only challenges me technically but also has the potential to make a real, positive impact on the scientific community.</p>
+</section>
+        </div>
       </article>
+      <a class="next" href="volsurf-implied-volatility-surface.html">
+        <div class="next-pic"><img src="../../assets/images/web/volsurf-surface.webp" srcset="../../assets/images/web/volsurf-surface-sm.webp 720w, ../../assets/images/web/volsurf-surface.webp 1563w" sizes="94vw" width="1563" height="984" alt="" style="--op: 45% 50%" loading="lazy" decoding="async" /></div>
+        <span>Next post</span>
+        <strong>Building VolSurf and Getting Into Quant</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Home</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../../assets/js/main.js?v=202623"></script>
   </body>
 </html>

@@ -2,150 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Building VolSurf and Getting Into Quant | Evan Saran</title>
-    <meta
-      name="description"
-      content="Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I’m enjoying quant so far."
-    />
+    <meta name="description" content="Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I&#x27;m enjoying quant so far." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="Building VolSurf and Getting Into Quant" />
-    <meta
-      property="og:description"
-      content="A personal take on building VolSurf—IV surfaces, options math, and why I’m hooked on quant projects."
-    />
+    <meta property="og:description" content="Why I built an implied volatility surface app, what I learned implementing Black–Scholes and the IV solver, and how much I&#x27;m enjoying quant so far." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/blog/posts/volsurf-implied-volatility-surface.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/volsurf-surface.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../../blog/rss.xml" />
+    <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=2" />
+    <script defer src="../../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../../index.html">Home</a>
-          <a class="hover:text-black" href="../index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../../blog/index.html" data-go="Blog" aria-current="page"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html" data-go="Blog">Blog</a> <span>Feb 2026</span> <span>5 min read</span></p>
+          <h1 class="long" data-rise>Building VolSurf and Getting Into Quant</h1>
 
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Quant</span>
-            <span class="badge badge-muted">Options</span>
-            <span class="badge badge-muted">Side project</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">
-            Building VolSurf and Getting Into Quant
-          </h1>
-          <p class="text-[color:var(--muted)]">February 2026 · 5 min read</p>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <p>
+      <figure class="art-hero">
+        <img src="../../assets/images/web/volsurf-surface.webp" srcset="../../assets/images/web/volsurf-surface-sm.webp 720w, ../../assets/images/web/volsurf-surface.webp 1563w" sizes="94vw" width="1563" height="984" alt="VolSurf 3D implied volatility surface" style="--op: 45% 50%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<p>
             I’ve been spending more time on quant-style projects lately—market structure, options, that kind of thing. The limit order book simulator was one piece of it: you get to build the “engine” and then train or test agents on top. VolSurf is the other side: instead of simulating how orders flow, you’re looking at how the options market is already pricing volatility. Pick a ticker, pull the chain, back out implied vol, and you get this surface—strike on one axis, time to expiry on the other, and the height is basically “how much uncertainty is the market putting in this option?” I wanted that in one place, with no external pricing API. So I built it.
           </p>
-        </section>
-
-        <section class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          <figure class="card overflow-hidden aspect-video">
-            <img
-              src="../../assets/images/Screenshot 2026-02-25 at 10.29.33 PM.png"
-              alt="VolSurf interface showing implied volatility surface view"
-              class="w-full h-full object-contain bg-[color:var(--surface)] p-2"
-              loading="lazy"
-            />
-          </figure>
-          <figure class="card overflow-hidden aspect-video">
-            <img
-              src="../../assets/images/Screenshot 2026-02-25 at 10.29.43 PM.png"
-              alt="VolSurf interface with alternate options analytics visualization"
-              class="w-full h-full object-contain bg-[color:var(--surface)] p-2"
-              loading="lazy"
-            />
-          </figure>
-          <figure class="card overflow-hidden aspect-video">
-            <img
-              src="../../assets/images/Screenshot 2026-02-25 at 10.29.52 PM.png"
-              alt="VolSurf table and metrics panel screenshot"
-              class="w-full h-full object-contain bg-[color:var(--surface)] p-2"
-              loading="lazy"
-            />
-          </figure>
-          <figure class="card overflow-hidden aspect-video">
-            <img
-              src="../../assets/images/Screenshot 2026-02-25 at 10.30.00 PM.png"
-              alt="VolSurf chart view screenshot"
-              class="w-full h-full object-contain bg-[color:var(--surface)] p-2"
-              loading="lazy"
-            />
-          </figure>
-        </section>
-
-        <section class="card p-6 space-y-4">
-          <h2 class="text-2xl font-semibold">What I actually built</h2>
-          <p class="text-[color:var(--muted)]">
+</section>
+<div class="shots">
+<figure data-reveal=""><img alt="VolSurf summary view with spot price and implied volatility statistics" decoding="async" height="639" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../../assets/images/web/volsurf-summary.webp" srcset="../../assets/images/web/volsurf-summary-sm.webp 720w, ../../assets/images/web/volsurf-summary.webp 1800w" width="1800"/></figure>
+<figure data-reveal=""><img alt="VolSurf charts of the volatility smile, term structure and put-call parity violations" decoding="async" height="1046" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../../assets/images/web/volsurf-smile.webp" srcset="../../assets/images/web/volsurf-smile-sm.webp 720w, ../../assets/images/web/volsurf-smile.webp 1800w" width="1800"/></figure>
+<figure data-reveal=""><img alt="VolSurf table of surface points with strike, days and implied volatility" decoding="async" height="571" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../../assets/images/web/volsurf-table.webp" srcset="../../assets/images/web/volsurf-table-sm.webp 720w, ../../assets/images/web/volsurf-table.webp 1800w" width="1800"/></figure>
+</div>
+<section class="panel">
+<h2>What I actually built</h2>
+<p>
             VolSurf is a small full-stack app: FastAPI backend, React frontend. You choose a ticker (default SPY), set risk-free rate and div yield, and the backend grabs option chains from Yahoo Finance, runs everything through Black–Scholes with dividends, and solves for IV so the model price matches the market. Then it sends back the surface plus summary stats, a smile slice, term structure, and a put–call parity check. The frontend has a 3D view you can flip between IV and the Greeks (Delta, Gamma, Theta), so you see the same grid in different “modes.” I also added a simple smile-vs-smirk read—basically “is the curve more symmetric or is one side (usually puts for indices) carrying more vol?”—and a table + CSV export so you can poke at the numbers.
           </p>
-          <p class="text-[color:var(--muted)]">
+<p>
             I didn’t use any external option-pricing library. Implementing Black–Scholes and the Greeks was straightforward; the annoying part was the IV solver. Newton–Raphson is fast when it works, but for deep in- or out-of-the-money options it can blow up or converge to the wrong thing. So I added a bisection fallback: if Newton doesn’t behave, we bracket the vol and bisect. It’s slower but stable. Took a bit of tuning (bounds, max iterations) but now the surface looks sane across the grid.
           </p>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Why I’m into this stuff</h2>
-          <p class="text-[color:var(--muted)]">
+</section>
+<section>
+<h2>Why I’m into this stuff</h2>
+<p>
             Quant work has been a lot of fun so far. The math is satisfying—you can check your work. Put–call parity is a great sanity check: if market call minus put doesn’t line up with the theoretical no-arbitrage value, something’s off (data, timing, or the model). Same with the shape of the surface: indices usually show put skew, and you can see it in the app. So you’re not just writing code; you’re implementing ideas that have clear, testable implications.
           </p>
-          <p class="text-[color:var(--muted)]">
-            The LOB project was more about execution and market microstructure; VolSurf is about how volatility is already encoded in prices. They complement each other. I’m not sure what I’ll do next—maybe hook the two worlds together in some way, or add more underlyings and a better data source—but I’m definitely going to keep building in this space. If you’re curious about the app itself, I wrote up the project in more detail <a href="../../projects/volsurf.html" class="text-[color:var(--accent)] hover:underline">here</a>.
+<p>
+            The LOB project was more about execution and market microstructure; VolSurf is about how volatility is already encoded in prices. They complement each other. I’m not sure what I’ll do next—maybe hook the two worlds together in some way, or add more underlyings and a better data source—but I’m definitely going to keep building in this space. If you’re curious about the app itself, I wrote up the project in more detail <a href="../../projects/volsurf.html">here</a>.
           </p>
-        </section>
+</section>
+        </div>
       </article>
+      <a class="next" href="qualifying-for-gsef-frost-drought-ml.html">
+        <div class="next-pic"><img src="../../assets/images/web/county-board.webp" srcset="../../assets/images/web/county-board-sm.webp 720w, ../../assets/images/web/county-board.webp 1800w" sizes="94vw" width="1800" height="1350" alt="" style="--op: 60% 30%" loading="lazy" decoding="async" /></div>
+        <span>Next post</span>
+        <strong>Qualifying for GSEF with Field-Scale Frost &amp; Drought Forecasting</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../../assets/js/main.js?v=202623"></script>
   </body>
 </html>

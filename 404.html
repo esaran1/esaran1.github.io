@@ -2,29 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 | Page not found</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Evan Saran</title>
     <meta name="description" content="Page not found." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./assets/css/styles.css?v=202623" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta property="og:title" content="Page not found | Evan Saran" />
+    <meta property="og:description" content="Page not found." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://esaran1.github.io/404.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="/blog/rss.xml" />
+    <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=2" />
+    <script defer src="/assets/js/vendor/gsap.min.js"></script>
+    <script defer src="/assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="/assets/js/vendor/lenis.min.js"></script>
+    <script defer src="/assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen flex items-center justify-center px-6">
-    <main class="card p-10 max-w-xl text-center space-y-6">
-      <p class="text-sm text-[color:var(--muted)]">404</p>
-      <h1 class="text-3xl font-semibold">This page drifted off-course.</h1>
-      <p class="text-[color:var(--muted)]">
-        The link you followed does not exist. Head back home or jump into the blog.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a class="btn btn-primary" href="./index.html">Go home</a>
-        <a class="btn btn-outline" href="./blog/index.html">Visit the blog</a>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="/index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="/index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="/blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
+    </header>
+    <main class="lost" id="main">
+      <h1 data-rise>This page drifted off-course.</h1>
+      <p>The link you followed does not exist. Head back home or jump into the blog.</p>
+      <div class="row"><a class="btn btn-solid" href="/index.html" data-go="Home"><span class="roll"><span data-t="Go home">Go home</span></span></a><a class="btn" href="/blog/index.html" data-go="Blog"><span class="roll"><span data-t="Visit the blog">Visit the blog</span></span></a></div>
     </main>
-      </body>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="/index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="/blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
+      </div>
+      <p class="foot-name">Evan Saran</p>
+    </footer>
+  </body>
 </html>

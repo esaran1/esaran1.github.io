@@ -2,166 +2,126 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cricket Coach | Your Name</title>
-    <meta
-      name="description"
-      content="Cricket Coach is a pose-based biomechanics web app: record or upload a clip, extract landmarks, compute coaching metrics and injury-risk signals, compare to a pro with DTW ghost overlays, and generate replay + numbers + tips with reels and downloadable outputs."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cricket Coach | Evan Saran</title>
+    <meta name="description" content="Vision-based coaching pipeline with kinematic feature extraction, event segmentation, and modular analysis services." />
+    <meta name="theme-color" content="#0d0d0f" />
     <meta property="og:title" content="Cricket Coach" />
-    <meta
-      property="og:description"
-      content="Pose landmarks to coaching-ready metrics—phase-aware feedback, bowling-side injury risk, pro ghost overlay via DTW, mobile recording, and Hindi i18n."
-    />
+    <meta property="og:description" content="Vision-based coaching pipeline with kinematic feature extraction, event segmentation, and modular analysis services." />
     <meta property="og:type" content="article" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="../assets/css/styles.css?v=202623" />
+    <meta property="og:url" content="https://esaran1.github.io/projects/cricket-coach.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/cricket-analysis.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../blog/rss.xml" />
+    <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=2" />
+    <script defer src="../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../assets/js/main.js?v=2"></script>
   </head>
-  <body class="min-h-screen">
-    <header class="glass">
-      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html">Home</a>
-          <a class="hover:text-black text-[color:var(--muted)]" href="../blog/index.html">Blog</a>
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </nav>
-        <button
-          id="mobileNavToggle"
-          class="md:hidden btn btn-outline"
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded="false"
-          aria-controls="mobileNavMenu"
-        >
-          Menu
-        </button>
-      </div>
-      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-        <div class="card p-4 flex flex-col gap-3 text-sm">
-          <a class="hover:text-black" href="../index.html">Home</a>
-          <a class="hover:text-black" href="../blog/index.html">Blog</a>
-          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        </div>
-      </div>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+      </nav>
     </header>
-
-    <main class="container mx-auto px-6 py-16">
-      <article class="max-w-3xl space-y-8 page-fade">
-        <header class="space-y-4">
-          <a class="btn btn-ghost" href="../index.html#projects">← Back to projects</a>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Motion</span>
-            <span class="badge badge-muted">ML</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-semibold">Cricket Coach</h1>
-          <p class="text-[color:var(--muted)]">Project overview</p>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html#projects" data-go="Projects">Projects</a> <span>Sports analytics</span></p>
+          <h1 data-rise>Cricket Coach</h1>
+          <p class="art-lede">Vision-based coaching pipeline with kinematic feature extraction, event segmentation, and modular analysis services.</p>
         </header>
-
-        <section class="space-y-5 text-lg text-[color:var(--muted)]">
-          <figure class="card overflow-hidden">
-            <img
-              src="../assets/images/Screenshot 2026-01-05 at 6.33.44 PM.png"
-              alt="Cricket Coach interface with pose overlay and metrics"
-              class="w-full h-auto"
-              loading="lazy"
-            />
-          </figure>
-          <figure class="card overflow-hidden">
-            <img
-              src="../assets/images/Screenshot 2026-01-05 at 6.39.11 PM.png"
-              alt="Cricket Coach results dashboard and recommendations"
-              class="w-full h-auto"
-              loading="lazy"
-            />
-          </figure>
-          <figure class="card overflow-hidden">
-            <img
-              src="../assets/images/Screenshot 2026-01-05 at 6.40.33 PM.png"
-              alt="Cricket Coach metrics and coaching cues view"
-              class="w-full h-auto"
-              loading="lazy"
-            />
-          </figure>
-          <p>
+      <figure class="art-hero">
+        <img src="../assets/images/web/cricket-analysis.webp" srcset="../assets/images/web/cricket-analysis-sm.webp 720w, ../assets/images/web/cricket-analysis.webp 1800w" sizes="94vw" width="1800" height="1184" alt="Cricket Coach results page showing a pose overlay on a batter next to coaching tips" style="--op: 20% 60%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<section>
+<figure data-reveal=""><img alt="Cricket Coach upload page with the headline Cleaner mechanics. Faster feedback. One replay." decoding="async" height="1190" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/cricket-home.webp" srcset="../assets/images/web/cricket-home-sm.webp 720w, ../assets/images/web/cricket-home.webp 1800w" style="--op: 50% 20%" width="1800"/></figure>
+<figure data-reveal=""><img alt="Cricket Coach metrics for shoulder alignment, head movement and knee symmetry" decoding="async" height="1182" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/cricket-metrics.webp" srcset="../assets/images/web/cricket-metrics-sm.webp 720w, ../assets/images/web/cricket-metrics.webp 1800w" width="1800"/></figure>
+<p>
             Cricket Coach is a video analysis web app that helps cricket players improve technique using pose-based
             biomechanics. You upload (or record on mobile) a short clip, and it extracts body landmarks frame-by-frame,
             computes coaching metrics and movement quality indicators, and then gives you a simple “replay + numbers + tips”
             interface. The output is not just pose detection: you get overlays, structured reports, and phase-aware feedback.
           </p>
-          <p>
+<p>
             Core user flow: record or upload a clip on the Home page, choose a camera view (side or front) and a mode
             (batting or bowling), then analyze. The backend runs pose estimation and analysis, returning overlay videos
             with guidance, a structured report (metrics, tips, warnings), and optional highlight/focus reels.
           </p>
-          <p>
+<p>
             Pose extraction: the pipeline uses MediaPipe Pose to detect landmarks per frame. Short visibility gaps are handled
             with interpolation, and motion is stabilized with EMA smoothing. Analysis is view-specific: side vs front use different
             thresholds and baselines so the same pose landmark stream maps to coaching metrics that make sense for the camera.
           </p>
-          <p>
+<p>
             Metric computation: landmarks get converted into angles, distances, and quality signals (alignment, movement stability,
             and phase-aware context). Metrics are benchmarked against view/mode baselines and labeled as good / ok / needs work.
             Coaching output is then generated as explanations and warnings so users don’t over-interpret noisy signals.
           </p>
-          <p>
+<p>
             Kinematic sequence: it builds time-series segment speeds (pelvis → torso → shoulder → wrist), finds peak timing order,
             and flags “power leak” when the sequence looks out of order. That’s the part that turns raw motion into a
             coaching-ready story about what the body is doing through the action.
           </p>
-          <p>
+<p>
             Bowling injury risk: the app includes bowling-side specific red-flag logic. It detects a mixed action pattern at the
             front-foot plant and release by comparing hip-line vs shoulder-line orientation, then surfaces it with a clear coaching explanation.
           </p>
-          <p>
+<p>
             Pro comparison: for visual benchmarking, the app aligns your sequence with a selected pro using Dynamic Time Warping (DTW).
             It then renders a “ghost” overlay on top of your video so you can compare motion in the same time window.
           </p>
-          <p>
+<p>
             Auto reels + voice coach: it can generate short highlight/focus clips from key event windows, and includes a “play coach summary”
             feature. When configured, the summary can be LLM-based (with a fallback), and it uses text-to-speech for quick guidance.
           </p>
-          <p>
+<p>
             i18n: the UI supports multiple languages (including Hindi) through a locale provider and translation JSON files, with a responsive
             header language toggle.
           </p>
-          <p>
+<p>
             Tech stack: backend is Python FastAPI with a MediaPipe + OpenCV + NumPy pipeline. Report generation, reel creation, and DTW/pro
             alignment run on the backend, and run metadata is persisted using SQLite. Frontend is Next.js/React with TypeScript and Tailwind for
             styling. Charts use Recharts, and the UI includes export/download controls and result tabs. On mobile, users can record inside the app
             using the browser MediaRecorder and then reuse the same upload/analyze pipeline.
           </p>
-          <p>
+<p>
             What makes it distinctive: it’s not just “pose detection”—it turns pose landmarks into coaching-ready metrics, phase-aware feedback, and
             sequence-based power checks. You get both numbers + explanations and visual comparison (pro ghost overlay), with mobile-first usability
             and Hindi support for accessibility.
           </p>
-        </section>
+</section>
+        </div>
       </article>
+      <a class="next" href="cleartext.html">
+        <div class="next-pic"><img src="../assets/images/web/cleartext.webp" srcset="../assets/images/web/cleartext-sm.webp 720w, ../assets/images/web/cleartext.webp 1800w" sizes="94vw" width="1800" height="1122" alt="" loading="lazy" decoding="async" /></div>
+        <span>Next project</span>
+        <strong>ClearText: Evidence-Constrained, Local-First Document Intelligence</strong>
+      </a>
     </main>
-
-    <footer class="border-t border-[color:var(--border)]">
-      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <p class="font-semibold" data-bind="name">Your Name</p>
-        </div>
-        <div class="flex flex-wrap gap-4 text-sm">
-          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-          <a class="btn btn-ghost" href="../blog/index.html">Blog</a>
-        </div>
-        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
+      <p class="foot-name">Evan Saran</p>
     </footer>
-
-    <script src="../assets/js/main.js?v=202623"></script>
   </body>
 </html>

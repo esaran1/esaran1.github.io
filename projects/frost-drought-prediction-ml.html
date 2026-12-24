@@ -1,404 +1,353 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frost &amp; Drought Prediction with ML | Your Name</title>
-  <meta
-    name="description"
-    content="Fine-scale (10–30 m) frost and drought forecasting using fused satellite/reanalysis data, spatiotemporal ML (ConvLSTM), transfer learning, and interpretable baselines."
-  />
-  <meta property="og:title" content="Frost &amp; Drought Prediction with ML" />
-  <meta
-    property="og:description"
-    content="Fine-scale agricultural hazard forecasting using satellite fusion, spatiotemporal ML (ConvLSTM), transfer learning, and interpretable baselines."
-  />
-  <meta property="og:type" content="article" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=202623" />
-</head>
-
-<body class="min-h-screen">
-  <header class="glass">
-    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
-      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
-        <a class="hover:text-black text-[color:var(--muted)]" href="../index.html">Home</a>
-        <a class="hover:text-black text-[color:var(--muted)]" href="../blog/index.html">Blog</a>
-        <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frost &amp; Drought Prediction with ML | Evan Saran</title>
+    <meta name="description" content="Fine-scale forecasting with spatiotemporal ML and transfer learning (10–30 m)." />
+    <meta name="theme-color" content="#0d0d0f" />
+    <meta property="og:title" content="Frost &amp; Drought Prediction with ML" />
+    <meta property="og:description" content="Fine-scale forecasting with spatiotemporal ML and transfer learning (10–30 m)." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://esaran1.github.io/projects/frost-drought-prediction-ml.html" />
+    <meta property="og:image" content="https://esaran1.github.io/assets/images/web/county-board.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../assets/images/web/icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Evan Saran's blog" href="../blog/rss.xml" />
+    <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>(function(d){d.classList.add("js");try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=sessionStorage;if(s.getItem("arrive")!==null){d.classList.add("arrive");return}}catch(e){}})(document.documentElement)</script>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=2" />
+    <script defer src="../assets/js/vendor/gsap.min.js"></script>
+    <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="../assets/js/vendor/lenis.min.js"></script>
+    <script defer src="../assets/js/main.js?v=2"></script>
+  </head>
+  <body>
+    <div class="curtain" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="head">
+      <a href="../index.html" data-go="Home"><span class="roll"><span data-t="Evan Saran">Evan Saran</span></span></a>
+      <nav aria-label="Primary">
+        <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+        <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+        <a class="wide" href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+        <a class="wide" href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
       </nav>
-      <button id="mobileNavToggle" class="md:hidden btn btn-outline" type="button" aria-label="Toggle navigation"
-        aria-expanded="false" aria-controls="mobileNavMenu">
-        Menu
-      </button>
-    </div>
-    <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
-      <div class="card p-4 flex flex-col gap-3 text-sm">
-        <a class="hover:text-black" href="../index.html">Home</a>
-        <a class="hover:text-black" href="../blog/index.html">Blog</a>
-        <a class="hover:text-black" data-bind-href="linkedin"
-          href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container mx-auto px-6 py-16 page-fade">
-    <article class="max-w-5xl space-y-10">
-      <header class="space-y-4">
-        <a class="btn btn-ghost" href="../index.html#projects">← Back to projects</a>
-        <div class="flex flex-wrap gap-2">
-          <span class="badge">ML</span>
-          <span class="badge badge-muted">Climate</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl font-semibold">Frost &amp; Drought Prediction with ML</h1>
-        <p class="text-[color:var(--muted)]">
-          Fine-scale forecasting with spatiotemporal ML and transfer learning (10–30 m).
-        </p>
-      </header>
-
-      <section class="grid lg:grid-cols-2 gap-6">
-        <figure class="card overflow-hidden">
-          <img src="../assets/images/roc_frost.png" alt="ROC curve for frost prediction model"
-            class="w-full h-auto" loading="lazy" />
-          <figcaption class="card-body text-sm text-[color:var(--muted)]">
-            Frost prediction ROC curve.
-          </figcaption>
-        </figure>
-        <figure class="card overflow-hidden">
-          <img src="../assets/images/roc_drought.png" alt="ROC curve for drought prediction model"
-            class="w-full h-auto" loading="lazy" />
-          <figcaption class="card-body text-sm text-[color:var(--muted)]">
-            Drought prediction ROC curve.
-          </figcaption>
-        </figure>
-        <figure class="card overflow-hidden">
-          <img src="../assets/images/feature_importance_frost.png"
-            alt="Feature importance chart for frost prediction model" class="w-full h-auto" loading="lazy" />
-          <figcaption class="card-body text-sm text-[color:var(--muted)]">
-            Frost feature importance.
-          </figcaption>
-        </figure>
-        <figure class="card overflow-hidden">
-          <img src="../assets/images/feature_importance_drought.png"
-            alt="Feature importance chart for drought prediction model" class="w-full h-auto" loading="lazy" />
-          <figcaption class="card-body text-sm text-[color:var(--muted)]">
-            Drought feature importance.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="space-y-10">
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Problem and motivation</h2>
-          <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-            <p>
+    </header>
+    <div class="progress" aria-hidden="true"></div>
+    <main id="main">
+      <article>
+        <header class="art-top">
+          <p class="art-meta"><a href="../index.html#projects" data-go="Projects">Projects</a> <span>Climate machine learning</span></p>
+          <h1 data-rise>Frost &amp; Drought Prediction with ML</h1>
+          <p class="art-lede">Fine-scale forecasting with spatiotemporal ML and transfer learning (10–30 m).</p>
+        </header>
+      <figure class="art-hero">
+        <img src="../assets/images/web/county-board.webp" srcset="../assets/images/web/county-board-sm.webp 720w, ../assets/images/web/county-board.webp 1800w" sizes="94vw" width="1800" height="1350" alt="Evan standing beside his Beyond the Forecast science fair board" style="--op: 60% 30%" decoding="async" fetchpriority="high" />
+      </figure>
+        <div class="prose">
+<div class="shots">
+<figure data-reveal=""><img alt="ROC curve for the frost prediction models" decoding="async" height="750" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/roc-frost.webp" srcset="../assets/images/web/roc-frost-sm.webp 720w, ../assets/images/web/roc-frost.webp 900w" width="900"/><figcaption>Frost prediction ROC curve.</figcaption></figure>
+<figure data-reveal=""><img alt="ROC curve for the drought prediction models" decoding="async" height="750" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/roc-drought.webp" srcset="../assets/images/web/roc-drought-sm.webp 720w, ../assets/images/web/roc-drought.webp 900w" width="900"/><figcaption>Drought prediction ROC curve.</figcaption></figure>
+<figure data-reveal=""><img alt="Feature importance chart for the frost models" decoding="async" height="900" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/features-frost.webp" srcset="../assets/images/web/features-frost-sm.webp 720w, ../assets/images/web/features-frost.webp 1050w" width="1050"/><figcaption>Frost feature importance.</figcaption></figure>
+<figure data-reveal=""><img alt="Feature importance chart for the drought models" decoding="async" height="900" loading="lazy" sizes="(max-width: 767px) 94vw, 720px" src="../assets/images/web/features-drought.webp" srcset="../assets/images/web/features-drought-sm.webp 720w, ../assets/images/web/features-drought.webp 1050w" width="1050"/><figcaption>Drought feature importance.</figcaption></figure>
+</div>
+<section>
+<h2>Problem and motivation</h2>
+<div class="panel">
+<p>
               Frost and drought drive major agricultural losses globally, but most operational tools still struggle to
-              deliver <strong class="text-[color:var(--text)]">field-level</strong> early warnings.
+              deliver <strong>field-level</strong> early warnings.
             </p>
-            <ul class="list-disc pl-6 space-y-2">
-              <li>Too coarse (often 1–50 km grids)</li>
-              <li>Threshold-heavy and heuristic-driven</li>
-              <li>Dependent on expensive on-site hardware</li>
-            </ul>
-            <p>
-              This project targets fine-scale risk forecasts at <strong class="text-[color:var(--text)]">10–30 m</strong>
+<ul>
+<li>Too coarse (often 1–50 km grids)</li>
+<li>Threshold-heavy and heuristic-driven</li>
+<li>Dependent on expensive on-site hardware</li>
+</ul>
+<p>
+              This project targets fine-scale risk forecasts at <strong>10–30 m</strong>
               resolution using open data, strong feature engineering, and spatiotemporal deep learning with transfer
               learning.
             </p>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Research objectives</h2>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Field-scale prediction</h3>
-              <p>
+</div>
+</section>
+<section>
+<h2>Research objectives</h2>
+<div class="grid">
+<div class="panel">
+<h3>Field-scale prediction</h3>
+<p>
                 Forecast frost and drought risk at 10–30 m resolution, initially focused on diverse zones in the U.S.
                 Great Plains.
               </p>
-            </div>
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Novel dataset creation</h3>
-              <p>
+</div>
+<div class="panel">
+<h3>Novel dataset creation</h3>
+<p>
                 Build aligned tabular and raster/tensor datasets that fuse satellites, climate reanalysis, terrain, and
                 engineered indicators for interpretability and spatiotemporal learning.
               </p>
-            </div>
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Modeling and accuracy</h3>
-              <p>
+</div>
+<div class="panel">
+<h3>Modeling and accuracy</h3>
+<p>
                 Compare Random Forest, XGBoost, and ConvLSTM (with transfer learning) for lead time and generalization,
                 aiming for &gt; 0.90 AUROC for both hazards.
               </p>
-            </div>
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Real-world usability</h3>
-              <p>
+</div>
+<div class="panel">
+<h3>Real-world usability</h3>
+<p>
                 Serve forecasts through a bilingual Streamlit app with risk maps, time-series views, NDVI forecasts, and
                 offline-friendly workflows.
               </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Dataset composition</h2>
-          <div class="card p-6 space-y-4">
-            <p class="text-[color:var(--muted)]">
+</div>
+</div>
+</section>
+<section>
+<h2>Dataset composition</h2>
+<div class="panel">
+<p>
               The dataset fuses multi-source remote sensing, reanalysis, and terrain at daily-to-weekly cadence
               (2020–2025). Two aligned versions are produced: a tabular dataset for interpretability and a raster/tensor
               dataset for ConvLSTM training.
             </p>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="text-[color:var(--muted)]">
-                  <tr>
-                    <th class="text-left font-semibold py-2">Source</th>
-                    <th class="text-left font-semibold py-2">Variables</th>
-                    <th class="text-left font-semibold py-2">Resolution</th>
-                  </tr>
-                </thead>
-                <tbody class="text-[color:var(--muted)]">
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">Sentinel-2</td>
-                    <td class="py-2">NDVI, reflectance bands</td>
-                    <td class="py-2">10 m</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">MODIS</td>
-                    <td class="py-2">LST day/night</td>
-                    <td class="py-2">1 km</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">SMAP</td>
-                    <td class="py-2">Soil moisture (surface/root zone)</td>
-                    <td class="py-2">9 km</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">MERRA-2</td>
-                    <td class="py-2">Air temperature (min/max/mean)</td>
-                    <td class="py-2">50 km</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">IMERG</td>
-                    <td class="py-2">Precipitation</td>
-                    <td class="py-2">10 km</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">GRIDMET</td>
-                    <td class="py-2">Daily weather</td>
-                    <td class="py-2">4 km</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">DEM (SRTM)</td>
-                    <td class="py-2">Elevation, slope</td>
-                    <td class="py-2">30 m</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">GHCN</td>
-                    <td class="py-2">Ground truth precipitation (labels)</td>
-                    <td class="py-2">Station</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="grid md:grid-cols-2 gap-6 text-[color:var(--muted)]">
-              <div class="card p-5">
-                <p class="text-sm font-semibold text-[color:var(--text)]">Labeling (frost)</p>
-                <p class="text-sm">Min temperature threshold + date alignment.</p>
-              </div>
-              <div class="card p-5">
-                <p class="text-sm font-semibold text-[color:var(--text)]">Labeling (drought)</p>
-                <p class="text-sm">
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Variables</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentinel-2</td>
+<td>NDVI, reflectance bands</td>
+<td>10 m</td>
+</tr>
+<tr>
+<td>MODIS</td>
+<td>LST day/night</td>
+<td>1 km</td>
+</tr>
+<tr>
+<td>SMAP</td>
+<td>Soil moisture (surface/root zone)</td>
+<td>9 km</td>
+</tr>
+<tr>
+<td>MERRA-2</td>
+<td>Air temperature (min/max/mean)</td>
+<td>50 km</td>
+</tr>
+<tr>
+<td>IMERG</td>
+<td>Precipitation</td>
+<td>10 km</td>
+</tr>
+<tr>
+<td>GRIDMET</td>
+<td>Daily weather</td>
+<td>4 km</td>
+</tr>
+<tr>
+<td>DEM (SRTM)</td>
+<td>Elevation, slope</td>
+<td>30 m</td>
+</tr>
+<tr>
+<td>GHCN</td>
+<td>Ground truth precipitation (labels)</td>
+<td>Station</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="grid">
+<div class="panel">
+<p class="strong">Labeling (frost)</p>
+<p>Min temperature threshold + date alignment.</p>
+</div>
+<div class="panel">
+<p class="strong">Labeling (drought)</p>
+<p>
                   Rolling 30-day quantile rule on GHCN precipitation (independent labels to avoid leakage from SPI).
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Modeling approaches</h2>
-          <div class="grid lg:grid-cols-2 gap-6">
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Tabular models</h3>
-              <ul class="list-disc pl-6 space-y-2">
-                <li>Random Forest</li>
-                <li>XGBoost</li>
-                <li>Chronological 70/15/15 split + walk-forward validation</li>
-                <li>Bootstrap confidence intervals (n = 300)</li>
-              </ul>
-            </div>
-            <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-              <h3 class="text-lg font-semibold text-[color:var(--text)]">Spatiotemporal deep learning (ConvLSTM)</h3>
-              <ul class="list-disc pl-6 space-y-2">
-                <li>Multi-day raster patches (NDVI, LST, temp, precip, soil moisture)</li>
-                <li>Patch-based training + masked loss for clouds/snow artifacts</li>
-                <li>Multi-scale fusion of coarse + fine inputs</li>
-                <li>Transfer learning from pretrained environmental backbones</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Performance</h2>
-          <div class="card p-6 space-y-4">
-            <p class="text-[color:var(--muted)]">
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2>Modeling approaches</h2>
+<div class="grid">
+<div class="panel">
+<h3>Tabular models</h3>
+<ul>
+<li>Random Forest</li>
+<li>XGBoost</li>
+<li>Chronological 70/15/15 split + walk-forward validation</li>
+<li>Bootstrap confidence intervals (n = 300)</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Spatiotemporal deep learning (ConvLSTM)</h3>
+<ul>
+<li>Multi-day raster patches (NDVI, LST, temp, precip, soil moisture)</li>
+<li>Patch-based training + masked loss for clouds/snow artifacts</li>
+<li>Multi-scale fusion of coarse + fine inputs</li>
+<li>Transfer learning from pretrained environmental backbones</li>
+</ul>
+</div>
+</div>
+</section>
+<section>
+<h2>Performance</h2>
+<div class="panel">
+<p>
               Models are evaluated with AUROC, PR-AUC, and calibration (Brier score), using time-respecting validation to
               simulate deployment.
             </p>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="text-[color:var(--muted)]">
-                  <tr>
-                    <th class="text-left font-semibold py-2">Model</th>
-                    <th class="text-left font-semibold py-2">Risk type</th>
-                    <th class="text-left font-semibold py-2">AUROC</th>
-                    <th class="text-left font-semibold py-2">PR-AUC</th>
-                    <th class="text-left font-semibold py-2">Brier</th>
-                  </tr>
-                </thead>
-                <tbody class="text-[color:var(--muted)]">
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">RF</td>
-                    <td class="py-2">Frost</td>
-                    <td class="py-2">0.974 [0.961–0.987]</td>
-                    <td class="py-2">0.829</td>
-                    <td class="py-2">0.043</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">XGBoost</td>
-                    <td class="py-2">Frost</td>
-                    <td class="py-2">0.977 [0.965–0.989]</td>
-                    <td class="py-2">0.788</td>
-                    <td class="py-2">0.040</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">RF</td>
-                    <td class="py-2">Drought</td>
-                    <td class="py-2">0.902 [0.870–0.934]</td>
-                    <td class="py-2">0.366</td>
-                    <td class="py-2">0.053</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">XGBoost</td>
-                    <td class="py-2">Drought</td>
-                    <td class="py-2">0.943 [0.919–0.964]</td>
-                    <td class="py-2">0.396</td>
-                    <td class="py-2">0.060</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">ConvLSTM</td>
-                    <td class="py-2">Drought (NDVI proxy)</td>
-                    <td class="py-2">0.951</td>
-                    <td class="py-2">0.407</td>
-                    <td class="py-2">0.041</td>
-                  </tr>
-                  <tr class="border-t border-[color:var(--border)]">
-                    <td class="py-2">ConvLSTM</td>
-                    <td class="py-2">Frost (NDVI anomaly)</td>
-                    <td class="py-2">0.986</td>
-                    <td class="py-2">0.841</td>
-                    <td class="py-2">0.039</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="text-sm text-[color:var(--muted)]">
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Risk type</th>
+<th>AUROC</th>
+<th>PR-AUC</th>
+<th>Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF</td>
+<td>Frost</td>
+<td>0.974 [0.961–0.987]</td>
+<td>0.829</td>
+<td>0.043</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>Frost</td>
+<td>0.977 [0.965–0.989]</td>
+<td>0.788</td>
+<td>0.040</td>
+</tr>
+<tr>
+<td>RF</td>
+<td>Drought</td>
+<td>0.902 [0.870–0.934]</td>
+<td>0.366</td>
+<td>0.053</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>Drought</td>
+<td>0.943 [0.919–0.964]</td>
+<td>0.396</td>
+<td>0.060</td>
+</tr>
+<tr>
+<td>ConvLSTM</td>
+<td>Drought (NDVI proxy)</td>
+<td>0.951</td>
+<td>0.407</td>
+<td>0.041</td>
+</tr>
+<tr>
+<td>ConvLSTM</td>
+<td>Frost (NDVI anomaly)</td>
+<td>0.986</td>
+<td>0.841</td>
+<td>0.039</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>
               In practice, ConvLSTM improved spatial smoothness and multi-day prediction behavior, while tabular models
               remained strong baselines with straightforward attribution.
             </p>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Interpretability and diagnostics</h2>
-          <div class="card p-6 space-y-3 text-[color:var(--muted)]">
-            <p>
+</div>
+</section>
+<section>
+<h2>Interpretability and diagnostics</h2>
+<div class="panel">
+<p>
               SHAP analysis highlights which signals matter most:
             </p>
-            <ul class="list-disc pl-6 space-y-2">
-              <li><strong class="text-[color:var(--text)]">Frost:</strong> minimum temperature, slope, NDVI, day-of-year</li>
-              <li><strong class="text-[color:var(--text)]">Drought:</strong> SPI-3, SWI, NDVI anomaly, cumulative precipitation</li>
-            </ul>
-            <p>
+<ul>
+<li><strong>Frost:</strong> minimum temperature, slope, NDVI, day-of-year</li>
+<li><strong>Drought:</strong> SPI-3, SWI, NDVI anomaly, cumulative precipitation</li>
+</ul>
+<p>
               Deep models are inspected with saliency-style visualizations to identify the spatial patterns driving
               early warning signals.
             </p>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Engineering methodology</h2>
-          <div class="card p-6 text-[color:var(--muted)]">
-            <ul class="list-disc pl-6 space-y-2">
-              <li>Automated pipeline that produces dual datasets (tabular + raster)</li>
-              <li>Normalization fit on train split only</li>
-              <li>Early stopping, dropout, constrained depth, and walk-forward validation</li>
-              <li>Resampling + downscaling harmonization across sources</li>
-              <li>Bilingual web app for maps, timelines, downloads, and offline-friendly usage</li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="space-y-4">
-          <h2 class="text-2xl font-semibold">Applications</h2>
-          <div class="grid md:grid-cols-2 gap-6 text-[color:var(--muted)]">
-            <div class="card p-6">
-              <p class="font-semibold text-[color:var(--text)]">Precision agriculture</p>
-              <p class="text-sm">Plot-scale alerts to guide irrigation timing and frost protection decisions.</p>
-            </div>
-            <div class="card p-6">
-              <p class="font-semibold text-[color:var(--text)]">Crop insurance</p>
-              <p class="text-sm">Objective, high-resolution risk scores to support payout modeling.</p>
-            </div>
-            <div class="card p-6">
-              <p class="font-semibold text-[color:var(--text)]">Climate resilience</p>
-              <p class="text-sm">Early action for smallholders using free, open-access inputs.</p>
-            </div>
-            <div class="card p-6">
-              <p class="font-semibold text-[color:var(--text)]">Remote sensing and drones</p>
-              <p class="text-sm">Compatible with UAV imagery and onboard sensors for local refinement.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="card p-6 space-y-3">
-          <h2 class="text-2xl font-semibold">Conclusion</h2>
-          <p class="text-[color:var(--muted)]">
+</div>
+</section>
+<section>
+<h2>Engineering methodology</h2>
+<div class="panel">
+<ul>
+<li>Automated pipeline that produces dual datasets (tabular + raster)</li>
+<li>Normalization fit on train split only</li>
+<li>Early stopping, dropout, constrained depth, and walk-forward validation</li>
+<li>Resampling + downscaling harmonization across sources</li>
+<li>Bilingual web app for maps, timelines, downloads, and offline-friendly usage</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Applications</h2>
+<div class="grid">
+<div class="panel">
+<p class="strong">Precision agriculture</p>
+<p>Plot-scale alerts to guide irrigation timing and frost protection decisions.</p>
+</div>
+<div class="panel">
+<p class="strong">Crop insurance</p>
+<p>Objective, high-resolution risk scores to support payout modeling.</p>
+</div>
+<div class="panel">
+<p class="strong">Climate resilience</p>
+<p>Early action for smallholders using free, open-access inputs.</p>
+</div>
+<div class="panel">
+<p class="strong">Remote sensing and drones</p>
+<p>Compatible with UAV imagery and onboard sensors for local refinement.</p>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Conclusion</h2>
+<p>
             Fine-scale agricultural hazard forecasting is achievable with open data plus disciplined modeling: strong
             feature engineering, time-respecting validation, and spatiotemporal learning with transfer learning.
             This system merges interpretability and deployability to support real-world climate adaptation.
           </p>
-        </section>
-      </section>
-    </article>
-  </main>
-
-  <footer class="border-t border-[color:var(--border)]">
-    <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-      <div>
-        <p class="font-semibold" data-bind="name">Your Name</p>
+</section>
+        </div>
+      </article>
+      <a class="next" href="cricket-coach.html">
+        <div class="next-pic"><img src="../assets/images/web/cricket-analysis.webp" srcset="../assets/images/web/cricket-analysis-sm.webp 720w, ../assets/images/web/cricket-analysis.webp 1800w" sizes="94vw" width="1800" height="1184" alt="" style="--op: 20% 60%" loading="lazy" decoding="async" /></div>
+        <span>Next project</span>
+        <strong>Cricket Coach</strong>
+      </a>
+    </main>
+    <footer class="foot">
+      <div class="foot-row">
+        <nav aria-label="Footer">
+          <a href="../index.html#projects" data-go="Projects"><span class="roll"><span data-t="Projects">Projects</span></span></a>
+          <a href="../blog/index.html" data-go="Blog"><span class="roll"><span data-t="Blog">Blog</span></span></a>
+          <a href="https://www.linkedin.com/in/evan-saran-9211653b2/"><span class="roll"><span data-t="LinkedIn">LinkedIn</span></span></a>
+          <a href="https://github.com/esaran1"><span class="roll"><span data-t="GitHub">GitHub</span></span></a>
+        </nav>
+        <p>&copy; <span id="year">2026</span> Evan Saran</p>
       </div>
-      <div class="flex flex-wrap gap-4 text-sm">
-        <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
-        <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
-        <a class="btn btn-ghost" href="../blog/index.html">Blog</a>
-      </div>
-      <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
-    </div>
-  </footer>
-
-          <script src="../assets/js/main.js?v=202623"></script>
-</body>
-
+      <p class="foot-name">Evan Saran</p>
+    </footer>
+  </body>
 </html>
