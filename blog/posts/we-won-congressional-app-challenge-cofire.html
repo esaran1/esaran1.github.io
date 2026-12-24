@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>We Won the Congressional App Challenge | Evan Saran</title>
+    <meta
+      name="description"
+      content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead."
+    />
+    <meta property="og:title" content="We Won the Congressional App Challenge" />
+    <meta
+      property="og:description"
+      content="My team won the 2026 Congressional App Challenge with COFIRE, an app that forecasts drought and fire-spread conditions in Colorado 2 to 8 weeks ahead."
+    />
+    <meta property="og:type" content="article" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../../assets/css/styles.css?v=202623" />
+  </head>
+  <body class="min-h-screen">
+    <header class="glass">
+      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="../../index.html" class="font-semibold tracking-tight text-lg" data-bind="name">Your Name</a>
+        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Primary">
+          <a class="hover:text-black text-[color:var(--muted)]" href="../../index.html">Home</a>
+          <a class="hover:text-black text-[color:var(--muted)]" href="../index.html" aria-current="page">Blog</a>
+          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+          <a class="btn btn-primary" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
+        </nav>
+        <button
+          id="mobileNavToggle"
+          class="md:hidden btn btn-outline"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mobileNavMenu"
+        >
+          Menu
+        </button>
+      </div>
+      <div id="mobileNavMenu" class="hidden md:hidden px-6 pb-6">
+        <div class="card p-4 flex flex-col gap-3 text-sm">
+          <a class="hover:text-black" href="../../index.html">Home</a>
+          <a class="hover:text-black" href="../index.html">Blog</a>
+          <a class="hover:text-black" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+          <a class="hover:text-black" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+      <article class="max-w-3xl space-y-8 page-fade">
+        <header class="space-y-4">
+          <a class="btn btn-ghost" href="../index.html">← Back to blog</a>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge">App Challenge</span>
+            <span class="badge badge-muted">Competition</span>
+            <span class="badge badge-muted">COFIRE</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-semibold">We Won the Congressional App Challenge</h1>
+          <p class="text-[color:var(--muted)]">Dec 2026 · 1 min read</p>
+        </header>
+
+        <section class="space-y-5 text-lg text-[color:var(--muted)]">
+          <figure class="w-full mb-2">
+            <img
+              src="../../assets/images/Screenshot%202026-12-23%20at%208.08.38%E2%80%AFPM.png"
+              alt="COFIRE homepage showing the app's name over a grid map, with the tagline Colorado drought and fire-spread conditions"
+              width="3000"
+              height="1656"
+              class="w-full h-auto rounded-[var(--radius)] border border-[color:var(--border)]"
+              loading="lazy"
+            />
+          </figure>
+          <p>
+            My team and I won the 2026 Congressional App Challenge with <a class="underline" href="https://cofire.vercel.app/" target="_blank" rel="noopener noreferrer">COFIRE</a>!
+          </p>
+          <p>
+            COFIRE forecasts drought and fire-spread conditions in Colorado, 2 to 8 weeks ahead. It doesn't predict where a
+            fire will start. It looks at whether conditions are lining up to let one spread, while there's still time to prepare.
+          </p>
+          <p>
+            You can explore the forecasts on a map of Denver, the watersheds that supply its water, and Larimer and Pueblo
+            counties. There's also a weekly brief in English and Spanish, plus a checklist for getting your home ready.
+          </p>
+          <p>
+            The part I like most is that COFIRE is upfront about what it doesn't know. We held back 2026 data to test
+            the forecasts, and they were less reliable further out. Where a forecast didn't pass its check, the app says so
+            instead of showing a number we can't stand behind.
+          </p>
+          <p>
+            Thank you to my teammates and everyone who supported us. You can <a class="underline" href="https://cofire.vercel.app/" target="_blank" rel="noopener noreferrer">try COFIRE here</a>.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="border-t border-[color:var(--border)]">
+      <div class="container mx-auto px-6 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <p class="font-semibold" data-bind="name">Your Name</p>
+        </div>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <a class="btn btn-ghost" data-bind-href="linkedin" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+          <a class="btn btn-ghost" data-bind-href="github" href="https://github.com/your-handle">GitHub</a>
+          <a class="btn btn-ghost" href="../index.html">Blog</a>
+        </div>
+        <p class="text-xs text-[color:var(--muted)]">© <span id="year"></span> All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="../../assets/js/main.js?v=202623"></script>
+  </body>
+</html>
+
